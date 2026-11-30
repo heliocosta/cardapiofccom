@@ -1,8 +1,8 @@
 ---
 title: "Where to Watch Live Football in the UK: Official TV & Streaming Guide"
-description: "A practical UK guide to watching live football legally across Sky Sports, TNT Sports, BBC Sport, ITV, and Amazon Prime Video with zero ads."
+description: "A practical UK guide to watching live football legally across Sky Sports, TNT Sports, BBC Sport, ITV, and Amazon Prime Video with official broadcasters only."
 date: "2026-11-24T12:00:00Z"
-lastmod: "2026-11-24T12:00:00Z"
+lastmod: "2026-11-30T12:45:00Z"
 translationKey: "blog-where-to-watch-live-football-official-channels-guide"
 pillar: "watch-guides"
 image: "images/blog/where-to-watch-live-football-official-channels-guide.png"
@@ -42,6 +42,6 @@ If a Premier League or EFL match kicks off at 15:00 on a Saturday and does not a
 2. **Verify cup vs. league broadcasters**: A club playing on Sky Sports in the Premier League on Sunday may play on TNT Sports, BBC One, or ITV in the FA Cup or European competition the following week. Check [competitions and leagues](/en-gb/leagues/) for tournament-level schedules.
 3. **Compare pay-TV vs. contract-free passes**: Both Sky Sports (via NOW Sports) and TNT Sports (via discovery+) offer monthly streaming access without a satellite dish. Explore the [UK broadcasters directory](/en-gb/channels/) to confirm where each channel streams.
 
-## Official Coverage, Zero Clutter
+## Official Coverage, Zero Piracy
 
-CardápioFC UK displays **only licensed UK television and streaming broadcasters**—no display ads, no pop-ups, and no unofficial links. Use the web guide or download the CardápioFC mobile app to set kick-off reminders for your clubs and never waste time searching for the right channel again.
+CardápioFC UK displays **only licensed UK television and streaming broadcasters**—no unofficial links and no piracy. Use the web guide or download the CardápioFC mobile app to set kick-off reminders for your clubs and never waste time searching for the right channel again.

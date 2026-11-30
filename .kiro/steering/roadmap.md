@@ -47,7 +47,7 @@ Six regional editions ship first — Global (EN, unprefixed root), UK `/en-gb/`,
 - **Rejected Alternatives**:
   - Approach B (Single multi-edition YAML/JSON bundle + `_content.gotmpl`): harder to diff, lint, and manually edit long-form Markdown.
   - Approach C (Cloud GitHub Actions cron + custom Gemini API script): moves away from the user's goal of an Antigravity automation and adds custom LLM orchestration code + metered API billing.
-- **Key Constraints & Risks**: 9 active editions (`en`, `en-gb`, `en-ie`, `en-us`, `pt-br`, `pt-pt`, `es-ar`, `zh-cn`, `ja`); keep `disableKinds = ["taxonomy", "term", "RSS"]` to protect Cloudflare's 20k static file cap; restore 0-byte `scripts/check-file-count.mjs`; Antigravity scheduled automations run locally on the host Mac (runs while asleep/closed are skipped until next slot or manual trigger); schedule away from `deploy.yml`'s `05:00 UTC` daily cron; zero ads & official-broadcasters-only policy.
+- **Key Constraints & Risks**: 9 active editions (`en`, `en-gb`, `en-ie`, `en-us`, `pt-br`, `pt-pt`, `es-ar`, `zh-cn`, `ja`); keep `disableKinds = ["taxonomy", "term", "RSS"]` to protect Cloudflare's 20k static file cap; restore 0-byte `scripts/check-file-count.mjs`; Antigravity scheduled automations run locally on the host Mac (runs while asleep/closed are skipped until next slot or manual trigger); schedule away from `deploy.yml`'s `05:00 UTC` daily cron; **CardápioFC HAS ads (free, ad-supported — never claim CardápioFC is ad-free)**; editorial blog stays free of sponsored/affiliate posts with 100% official-broadcasters-only policy.
 
 ## Existing Spec Updates
 - None — Phase-1 specs are complete; Phase-2 specs integrate via their documented seams.

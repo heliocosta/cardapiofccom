@@ -2,7 +2,7 @@
 title: "Where to Watch Live Football in Ireland: Official TV & Streaming Guide"
 description: "Find official Irish TV and streaming channels for live football across RTÉ2, Virgin Media Two, Sky Sports, TNT Sports, and Premier Sports."
 date: "2026-11-24T12:00:00Z"
-lastmod: "2026-11-24T12:00:00Z"
+lastmod: "2026-11-30T12:45:00Z"
 translationKey: "blog-where-to-watch-live-football-official-channels-guide"
 pillar: "watch-guides"
 image: "images/blog/where-to-watch-live-football-official-channels-guide.png"
@@ -41,6 +41,6 @@ Because the Republic of Ireland is a separate broadcast territory outside the UK
 2. **Track competitions individually**: European midweek fixtures and weekend league games often split across free-to-air and Sports Extra channels. Check [leagues and cups](/en-ie/leagues/) to follow each tournament.
 3. **Review official streaming apps**: Whether you stream free on RTÉ Player and Virgin Media Play or subscribe to NOW Sports and Sports Extra, browse the [Irish broadcasters directory](/en-ie/channels/) for verified channel details.
 
-## Zero Ads, Verified Broadcasters Only
+## Verified Broadcasters Only, Zero Piracy
 
-CardápioFC Ireland lists **only legitimate, licensed Irish broadcasters and streaming services**, keeping schedules fast, clean, and ad-free. Download the CardápioFC app on iOS or Android to receive kick-off reminders and channel alerts tailored to Ireland.
+CardápioFC Ireland lists **only legitimate, licensed Irish broadcasters and streaming services**, keeping schedules fast, accurate, and free of unofficial links. Download the CardápioFC app on iOS or Android to receive kick-off reminders and channel alerts tailored to Ireland.

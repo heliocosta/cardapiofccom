@@ -100,3 +100,13 @@ npx kill-port 1313 -y && <pm> dev
 Before modifying or reading structure, styles, pages, config, content, or scripts, trigger the `template-guidance` skill for the relevant reference so you follow project conventions (modes, theme tokens, Hugo Modules, the theme generator, adding languages).
 
 <!-- END:template-guidance-rules -->
+
+<!-- BEGIN:cardapiofc-product-facts -->
+
+# CardápioFC Product Facts (Advertising & Monetization)
+
+- **CardápioFC HAS ads** (it is a free, ad-supported product). **Never** describe CardápioFC, the CardápioFC mobile app, or the CardápioFC brand as "ad-free", "100% ad-free", "zero ads", "no ads", "sem anúncios", "sem publicidade", "sin anuncios", "无广告", "零广告", "広告ゼロ", or "広告なし".
+- **Do not conflate editorial independence with being ad-free**: blog articles must still contain zero sponsored posts, zero affiliate pitches, zero betting/gambling promotions, and zero unofficial/pirate streams, but must **never** claim CardápioFC itself has no ads.
+- **Competitor comparisons**: never use "no ads" or "ad-free" as a differentiator against competitors (LiveSoccerTV, FotMob, OneFootball, SofaScore, Flashscore, Live Football on TV, Wosti, etc.). Focus instead on CardápioFC's verified strengths: fast official TV & streaming channel discovery across 9 dedicated regional editions, automatic local time zones, 100% official licensed broadcasters only (zero piracy), one-tap official stream launchers, live scores/stats/standings/radio commentary in the mobile app, and focused Favourites & My Match Agenda kick-off alerts.
+
+<!-- END:cardapiofc-product-facts -->

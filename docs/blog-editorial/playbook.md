@@ -44,7 +44,7 @@ To capture high-intent comparison searches without turning the blog into repetit
    - Alternate `app-guides` slots between pure CardápioFC workflow guides and 1-on-1 competitor comparisons while continuing regular `watch-guides`, `rights-changes`, and `market-analysis` posts.
 4. **Factual, Fair, and IP-Safe Comparison Rules**:
    - **Live verification mandatory**: Verify each competitor's current features, platforms (iOS/Android/Web), monetization/ad model, TV & streaming channel coverage, and regional support via `search_web` before drafting; never guess or cite outdated facts.
-   - **Balanced, objective tone**: Clearly acknowledge where the competitor excels (e.g., deep live match stats, multi-sport coverage, breaking editorial news) alongside where CardápioFC is purpose-built to win (fast official TV & streaming channel discovery per regional edition, automatic local kick-off times, focused matchday agenda/favourites, and a clean clutter-free interface).
+   - **Balanced, objective tone**: Clearly acknowledge where the competitor excels (e.g., deep live match stats, multi-sport coverage, breaking editorial news, 200+ country directory) alongside where CardápioFC is purpose-built to win (fast official TV & streaming channel discovery per regional edition, automatic local kick-off times, 100% official licensed broadcasters with zero piracy, one-tap official stream launchers, live scores/stats/standings/radio commentary in the mobile app, and focused matchday agenda/favourites). **Important product fact: CardápioFC HAS ads (it is free and ad-supported)** — never claim CardápioFC is "ad-free" or has "zero ads", and never differentiate CardápioFC against competitors on the basis of having no ads.
    - **Structured comparison table & FAQs**: Include a clear Markdown comparison table (`Primary Focus`, `Official TV & Streaming Listings`, `Regional Editions & Time Zones`, `Matchday Agenda & Alerts`, `Platforms`, `Best For`) plus 2–4 plain-text `faq` items targeting "CardápioFC vs. [Competitor]" or "best football TV guide app" queries.
    - **Zero competitor trademarks/logos/screenshots in artwork**: Follow Section 3 strictly—cover illustrations (`assets/images/blog/{slug}.png`) must be abstract flat/geometric editorial comparison graphics with zero competitor app icons, logos, wordmarks, or UI screenshots.
    - **Regional nuance across 9 editions**: Adapt examples to each market (e.g., Live Football on TV is primarily UK/Ireland-focused for `en-gb`/`en-ie`, US streaming terminology for `en-us`, and local football schedule habits across `pt-br`, `pt-pt`, `es-ar`, `zh-cn`, and `ja`) while keeping verified product facts accurate.
@@ -82,7 +82,8 @@ Every edition of an article should be structured for both human skimmers and AI 
 ## 3. Editorial, Factual & IP Compliance
 
 ### Strict Editorial Rules
-- **Zero ads & zero sponsorships**: No sponsored content, affiliate pitches, betting/gambling promotions, display ad placeholders, or commercial endorsements.
+- **Product accuracy — CardápioFC HAS ads**: CardápioFC is a free, ad-supported product. **Never** claim CardápioFC, the CardápioFC mobile app, or the CardápioFC brand is "ad-free", "100% ad-free", "zero ads", or has "no ads" in any edition, comparison table, or FAQ.
+- **Editorial independence (zero sponsorships & zero paid placements)**: Blog articles must contain no sponsored content, affiliate pitches, betting/gambling promotions, or commercial endorsements.
 - **100% official licensed broadcasters only**: Mention only legitimate free-to-air television channels, pay-TV networks, and official digital streaming platforms holding licensed rights. Never mention, link to, or hint at pirate streams, unofficial aggregators, or geo-bypass workarounds.
 - **Pre-draft dual verification (`data/cfc/broadcasters.yaml` + `search_web`)**:
   1. Cross-check regional broadcasters against `data/cfc/broadcasters.yaml` (which curates verified broadcasters for `BR`, `GB`, `IE`, `PT`, and `AR`).
@@ -168,7 +169,7 @@ draft: false
 - **Banned links**: Zero links to `/categories/`, `/tags/`, or `/authors/`.
 - **Banned icon/component classes**: Zero FontAwesome classes (`fa-*`, `fas`, `far`, `fab`, `fal`, `fad`) and zero match-card channel badges (`cfc-channel-badge`).
 - **Banned FAQ markup**: Zero HTML tags (`<...>`) inside `faq[].q` or `faq[].a`.
-- **Banned commercial/unofficial content**: Zero ads, sponsorships, tracking snippets, or unofficial/pirate stream links.
+- **Banned editorial/unofficial content & product accuracy**: Zero sponsored content, affiliate/betting pitches, tracking snippets, or unofficial/pirate stream links; and **never** falsely claim CardápioFC is ad-free (CardápioFC HAS ads).
 
 ### Sequential Pre-Push Publishing Gate
 Before updating `data/blog-topics.yaml` or committing and pushing to `main`, execute all five Publishing Gate commands sequentially and fail closed on the first non-zero exit:
