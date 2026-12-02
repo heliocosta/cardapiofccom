@@ -19,8 +19,8 @@ Every published post belongs to exactly one `pillar` enum value defined in the `
 
 ### Pillar Rotation & Topic Deduplication Rules
 
-1. **Inspect `data/blog-topics.yaml` first**: Review all existing entries in `topics` before proposing any candidate subject.
-2. **Exclude duplicates**: Reject any candidate topic, angle, keyword cluster, or `slug` that substantially overlaps an already-published entry in `data/blog-topics.yaml`.
+1. **Inspect `data/blog-topics.yaml` first**: Review all existing entries in **both `topics` and `scheduled_topics`** before proposing any candidate subject.
+2. **Exclude duplicates**: Reject any candidate topic, angle, keyword cluster, or `slug` that substantially overlaps an already-published entry in `topics` or an upcoming entry reserved in `scheduled_topics` in `data/blog-topics.yaml` (so weekly runs never duplicate scheduled seasonal kick-off guides).
 3. **Avoid consecutive repeats**: Do **not** select the same `pillar` as the most recent published entry in `data/blog-topics.yaml`, unless urgent major broadcast rights news justifies an exception.
 4. **Balance across the last 4 entries**: Prioritize the least-recently published (or missing) `pillar` across the last 4 entries in `data/blog-topics.yaml`, while weighing current football calendar relevance (upcoming tournament windows, seasonal kick-offs) and verified broadcasting developments.
 
@@ -48,6 +48,27 @@ To capture high-intent comparison searches without turning the blog into repetit
    - **Structured comparison table & FAQs**: Include a clear Markdown comparison table (`Primary Focus`, `Official TV & Streaming Listings`, `Regional Editions & Time Zones`, `Matchday Agenda & Alerts`, `Platforms`, `Best For`) plus 2–4 plain-text `faq` items targeting "CardápioFC vs. [Competitor]" or "best football TV guide app" queries.
    - **Zero competitor trademarks/logos/screenshots in artwork**: Follow Section 3 strictly—cover illustrations (`assets/images/blog/{slug}.png`) must be abstract flat/geometric editorial comparison graphics with zero competitor app icons, logos, wordmarks, or UI screenshots.
    - **Regional nuance across 9 editions**: Adapt examples to each market (e.g., Live Football on TV is primarily UK/Ireland-focused for `en-gb`/`en-ie`, US streaming terminology for `en-us`, and local football schedule habits across `pt-br`, `pt-pt`, `es-ar`, `zh-cn`, and `ja`) while keeping verified product facts accurate.
+
+### Early-Year Seasonal League Series (Blog + Medium)
+
+Popular domestic leagues in CardápioFC's calendar-year editions (`BR`, `AR`, `IE`, `US`, `CN`) are queued under `scheduled_topics` in `data/blog-topics.yaml` so each season guide goes live **exactly 7 days before the league's official kick-off date** (`target_publish_date = season_start_date - 7 days`), managed by the dedicated daily seasonal automation (`cardapiofc-seasonal-league-blog`).
+
+- **In-scope 2027 early-year leagues**:
+  - `BR` (`pt-br`): Copa do Brasil 2027, Brasileirão Série A 2027, Brasileirão Série B 2027
+  - `AR` (`es-ar`): Liga Profesional Argentina — Torneo Apertura 2027
+  - `IE` (`en-ie`): League of Ireland Premier Division 2027
+  - `US` (`en-us`): NWSL 2027, MLS 2027 Sprint Season
+  - `CN` (`zh-cn`): Chinese Super League 2027
+  - *(Japan's J1 League transitioned to an autumn–spring calendar in August 2026 (`2026–27`: August 7, 2026 – June 6, 2027), so it is intentionally excluded from the early-year queue and covered alongside mid-year calendar cycles instead.)*
+- **Tentative date re-verification**: For any entry marked `season_start_status: "tentative"` (such as Liga Profesional Argentina 2027), verify the confirmed official kick-off date via `search_web` before drafting. If the league's confirmed start date shifted more than 2 days later so `new_start_date - 7 days > today`, update `season_start_date`, `season_start_status: "confirmed"`, and `target_publish_date` in `data/blog-topics.yaml`, commit and push, and wait until the updated publish date.
+- **Nine-edition blog parity**: Every seasonal league guide still publishes across all 9 active CardápioFC editions (`en`, `en-gb`, `en-ie`, `en-us`, `pt-br`, `pt-pt`, `es-ar`, `zh-cn`, `ja`) to satisfy `scripts/validate-blog.mjs`, while spotlighting the target league's domestic broadcasters and local time zone alongside international viewing options where verified.
+- **Medium Cross-Posting Contract**:
+  - **Target edition on Medium**: Cross-post the **local-language edition** for non-English countries (`pt-br` for Brazil, `es-ar` for Argentina, `zh-cn` for China) and the **regional English edition** for English-speaking markets (`en-ie` for Ireland, `en-us` for USA), always preserving the canonical URL `https://cardapiofc.com/{medium_edition}/blog/{slug}/`.
+  - **Local Medium-ready draft**: Generate a clean Medium draft at `/Users/heliocosta/.gemini/config/sidecars/cardapiofc-seasonal-league-blog/medium-drafts/{slug}.{medium_edition}.md` (outside the git repository so the working tree and Cloudflare asset budget stay unaffected). Rewrite all relative links to absolute `https://cardapiofc.com/...` URLs, convert Markdown tables into clean bold bullet lists for Medium formatting, include a metadata header (`Title`, `Subtitle`, `Canonical URL`, `Language/Edition`, up to 5 localized `Tags`, `Cover Image`), and end with a canonical attribution note pointing back to the original CardápioFC article.
+  - **Browser publishing workflow**: After pushing to `main`, wait until `https://cardapiofc.com/{medium_edition}/blog/{slug}/` is live (`HTTP 200`), then publish on Medium via the `browser` subagent (`Model: "flash"`):
+    1. **Primary (`https://medium.com/p/import`)**: Import the live URL so Medium preserves `rel="canonical"` automatically, review formatting/headings/bullets (cleaning up any imported table using the local Medium-ready draft), add up to 5 localized tags, confirm the canonical URL under Story Settings → Advanced Settings, and publish.
+    2. **Fallback (`https://medium.com/new-story`)**: If Medium's import tool fails or strips content, paste the title and body from the local Medium-ready draft, upload `assets/images/blog/{slug}.png` (staged in `<Artifact Directory Path>/browser_sandbox/uploads/{slug}.png`), manually set `https://cardapiofc.com/{medium_edition}/blog/{slug}/` as the canonical URL in Story Settings → Advanced Settings, add up to 5 tags, and publish.
+    3. **Auth & compliance**: If Medium prompts for sign-in, pause cleanly and ask the user to log in before resuming; never bypass CAPTCHAs or anti-bot gates. Maintain all CardápioFC compliance rules on Medium as well: **CardápioFC HAS ads** (never claim ad-free/zero ads/no ads), 100% official licensed broadcasters only, zero piracy, zero sponsorships/betting, and copyright-safe original cover artwork.
 
 ---
 
