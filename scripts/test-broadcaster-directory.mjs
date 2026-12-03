@@ -761,8 +761,10 @@ export function runCurrentBuildChecks({ pubDir = DEFAULT_PUB_DIR, rootDir = ROOT
     try {
       const cfg = JSON.parse(read(redirectPath));
       const rules = Array.isArray(cfg?.rules) ? cfg.rules : [];
-      expect(rules.length === 8, `cloudflare/redirect-rules.json expected 8 country rules, found ${rules.length}`);
-      for (const rule of rules) {
+      const geoRules = rules.filter((r) => String(r?.expression || "").includes("ip.src.country"));
+      expect(rules.length <= 10, `cloudflare/redirect-rules.json expected <= 10 total rules, found ${rules.length}`);
+      expect(geoRules.length === 8, `cloudflare/redirect-rules.json expected 8 country rules, found ${geoRules.length}`);
+      for (const rule of geoRules) {
         const expr = String(rule?.expression || "");
         const desc = rule?.description || "(unnamed rule)";
         expect(expr.includes('http.request.uri.path eq "/channels"'), `${desc}: missing exact eq "/channels"`);

@@ -663,11 +663,17 @@ test("cloudflare/redirect-rules.json matches /blog, /blog/, and /blog/* across a
   assert.ok(fs.existsSync(redirectPath), "Missing cloudflare/redirect-rules.json");
   const parsed = JSON.parse(fs.readFileSync(redirectPath, "utf8"));
   assert.ok(Array.isArray(parsed.rules), "redirect-rules.json missing rules array");
-  assert.equal(parsed.rules.length, 8, `Expected 8 regional rules, found ${parsed.rules.length}`);
+  assert.ok(parsed.rules.length <= 10, `Expected <= 10 Cloudflare redirect rules, found ${parsed.rules.length}`);
+  const httpsRule = parsed.rules.find((r) => String(r.expression || "").includes("not ssl"));
+  assert.ok(httpsRule, "Missing Force HTTPS (not ssl) redirect rule");
+  assert.equal(httpsRule.action_parameters?.from_value?.status_code, 301, "Force HTTPS rule must use 301");
+
+  const geoRules = parsed.rules.filter((r) => String(r.expression || "").includes("ip.src.country"));
+  assert.equal(geoRules.length, 8, `Expected 8 regional rules, found ${geoRules.length}`);
 
   const expectedCountries = ["GB", "IE", "BR", "PT", "AR", "US", "CN", "JP"];
   const seenCountries = [];
-  for (const rule of parsed.rules) {
+  for (const rule of geoRules) {
     const expr = String(rule.expression || "");
     const countryMatch = expr.match(/ip\.src\.country eq "([A-Z]{2})"/);
     assert.ok(countryMatch, `Rule missing ip.src.country: ${rule.description}`);

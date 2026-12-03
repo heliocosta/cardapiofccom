@@ -31,6 +31,12 @@
 /es/about/ /es-ar/about/ 301
 /hi/about /about/ 301
 /hi/about/ /about/ 301
+/pt /pt-br/ 301
+/es /es-ar/ 301
+/zh /zh-cn/ 301
+/fr / 301
+/hi / 301
+/ar / 301
 
 # Dynamic redirects (Cloudflare Workers Static Assets limit: 100 dynamic rules).
 # App-share match URLs (/match/Nov_15_2026_...) are resolved client-side by layouts/404.html
