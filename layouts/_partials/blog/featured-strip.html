@@ -1,0 +1,25 @@
+{{- /* layouts/_partials/blog/featured-strip.html */ -}}
+{{- /* Contextual internal-link strip surfacing recent published blog articles on key hubs. */ -}}
+{{- with site.GetPage "/blog" -}}
+  {{- $blogSec := . -}}
+  {{- $posts := first 3 ($blogSec.Pages.ByDate.Reverse) -}}
+  {{- if gt (len $posts) 0 -}}
+<section class="cfc-section cfc-blog-featured" aria-labelledby="cfc-blog-featured-title">
+  {{ partial "cfc/section-head.html" (dict
+    "eyebrow" (i18n "blog_badge" | default "Editorial Blog")
+    "title" (i18n "blog_title" | default $blogSec.Title)
+    "intro" (i18n "blog_intro" | default $blogSec.Description)
+    "align" "left"
+    "id" "cfc-blog-featured-title"
+    "action" (dict "label" (i18n "blog" | default "Blog") "url" $blogSec.RelPermalink)
+  ) }}
+  <ul class="cfc-blog-grid" role="list">
+    {{- range $posts -}}
+      <li>
+        {{ partial "blog/card.html" (dict "page" . "headingLevel" 3) }}
+      </li>
+    {{- end -}}
+  </ul>
+</section>
+  {{- end -}}
+{{- end -}}

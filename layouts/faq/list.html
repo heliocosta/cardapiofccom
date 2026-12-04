@@ -41,6 +41,8 @@
       {{ partial "cfcpage/broadcasters-directory.html" (dict "page" . "compact" true "headingLevel" 3) }}
     </section>
 
+    {{ partial "blog/featured-strip.html" . }}
+
     {{/* App Features Showcase */}}
     {{ partial "cfc/app-features.html" . }}
 

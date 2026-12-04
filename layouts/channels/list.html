@@ -18,6 +18,8 @@
       {{ partial "cfcpage/broadcasters-directory.html" (dict "page" . "compact" false "headingLevel" 2) }}
     </div>
 
+    {{ partial "blog/featured-strip.html" . }}
+
     {{ partial "cfc/app-download.html" (dict
       "page" .
       "title" (i18n "app_download_title" | default "Download CardápioFC")

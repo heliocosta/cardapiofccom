@@ -2,6 +2,30 @@
 {{ $dataset := partialCached "cfcdata/dataset.html" . "dataset" }}
 {{ $settings := partialCached "cfcdata/settings.html" . "settings" }}
 {{ $budget := partialCached "cfcdata/budget.html" (dict "dataset" $dataset "settings" $settings) "budget" }}
+{{ $edParams := site.Params.edition | default dict }}
+{{ $isGlobal := or (index $edParams "isGlobal") (index $edParams "isglobal") }}
+{{ $country := upper (strings.TrimSpace (printf "%v" (index $edParams "country" | default ""))) }}
+{{ $edChannelFiles := slice }}
+{{ if and (reflect.IsMap $dataset) (reflect.IsMap $dataset.channels) }}
+  {{ if $isGlobal }}
+    {{ range $s := hugo.Sites }}
+      {{ $sp := $s.Params.edition | default dict }}
+      {{ $sGlobal := or (index $sp "isGlobal") (index $sp "isglobal") }}
+      {{ $c := upper (strings.TrimSpace (printf "%v" (index $sp "country" | default ""))) }}
+      {{ if and (not $sGlobal) (ne $c "") }}
+        {{ $cf := index $dataset.channels $c | default (index $dataset.channels (lower $c)) | default (index $dataset.channels (printf "channels/%s.json" $c)) | default (index $dataset.channels (printf "channels/%s.json" (lower $c))) }}
+        {{ if and $cf (reflect.IsMap $cf) }}
+          {{ $edChannelFiles = $edChannelFiles | append $cf }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ else if ne $country "" }}
+    {{ $cf := index $dataset.channels $country | default (index $dataset.channels (lower $country)) | default (index $dataset.channels (printf "channels/%s.json" $country)) | default (index $dataset.channels (printf "channels/%s.json" (lower $country))) }}
+    {{ if and $cf (reflect.IsMap $cf) }}
+      {{ $edChannelFiles = $edChannelFiles | append $cf }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ range $slug, $m := $dataset.matches }}
   {{ $home := index $dataset.teams $m.homeSlug }}
   {{ $away := index $dataset.teams $m.awaySlug }}
@@ -24,12 +48,28 @@
   {{ $vs := i18n "vs" | default "vs" }}
   {{ $title := printf "%s %s %s" $homeName $vs $awayName }}
 
+  {{ $hasChannels := false }}
+  {{ range $cf := $edChannelFiles }}
+    {{ if not $hasChannels }}
+      {{ with $cf.matches }}
+        {{ if reflect.IsMap . }}
+          {{ with index . $slug }}
+            {{ if and (reflect.IsSlice .) (gt (len .) 0) }}
+              {{ $hasChannels = true }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
   {{ $.AddPage (dict
     "kind" "section"
     "path" $slug
     "title" $title
     "dates" (dict "date" (time.AsTime $m.kickoff) "lastmod" (time.AsTime $dataset.generatedAt) "publishDate" (time.AsTime $dataset.generatedAt))
     "params" (dict
+      "noindex" (not $hasChannels)
       "cfc" (dict
         "kind" "match"
         "slug" $slug

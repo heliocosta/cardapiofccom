@@ -9,6 +9,14 @@
 /en/about/ /about/ 301
 /en/faq /faq/ 301
 /en/faq/ /faq/ 301
+/en/matches /matches/ 301
+/en/teams /teams/ 301
+/en/leagues /leagues/ 301
+/en/pages / 301
+/en/channels /channels/ 301
+/en/channels/ /channels/ 301
+/en/blog /blog/ 301
+/en/blog/ /blog/ 301
 /pt/sobre /pt-br/about/ 301
 /pt/sobre/ /pt-br/about/ 301
 /zh/about /zh-cn/about/ 301
@@ -51,16 +59,18 @@
 /:ed/league/* /:ed/leagues/:splat 301
 
 # Legacy route redirects
-/pt/jogos/* /pt-br/ 301
-/pt/times/* /pt-br/ 301
+/pt/jogos/* /pt-br/matches/ 301
+/pt/times/* /pt-br/teams/ 301
 /pt/campeonatos/* /pt-br/leagues/ 301
 /pt/* /pt-br/ 301
-/en/matches/* / 301
-/en/teams/* / 301
+/en/matches/* /matches/ 301
+/en/teams/* /teams/ 301
 /en/leagues/* /leagues/ 301
 /en/pages/* / 301
+/es/partidos/* /es-ar/matches/ 301
 /es/* /es-ar/ 301
 /zh/* /zh-cn/ 301
+/fr/matchs/* /matches/ 301
 /fr/* / 301
 /hi/* / 301
 /ar/* / 301
