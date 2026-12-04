@@ -1,2 +1,9 @@
 {{ $ed := .ctx.ed }}
-{{ return (dict "@type" "WebSite" "@id" (printf "%s#website" site.Home.Permalink) "url" site.Home.Permalink "name" $ed.title "inLanguage" (site.Language.Locale | default site.Language.Lang)) }}
+{{ return (dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" site.Home.Permalink)
+  "url" site.Home.Permalink
+  "name" $ed.title
+  "inLanguage" (site.Language.Locale | default site.Language.Lang)
+  "publisher" (dict "@id" "https://cardapiofc.com/#organization")
+) }}

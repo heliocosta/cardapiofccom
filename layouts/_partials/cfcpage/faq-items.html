@@ -12,16 +12,50 @@
 {{- $homeTeam := "" -}}
 {{- $awayTeam := "" -}}
 {{- $leagueName := "" -}}
+{{- $slug := "" -}}
+{{- $kickoff := "" -}}
 {{- with $m -}}
   {{- with .home }}{{ $homeTeam = .name }}{{ end -}}
   {{- with .away }}{{ $awayTeam = .name }}{{ end -}}
   {{- with .league }}{{ $leagueName = .name }}{{ end -}}
+  {{- with .slug }}{{ $slug = printf "%v" . }}{{ end -}}
+  {{- with .kickoff }}{{ $kickoff = . }}{{ end -}}
 {{- end -}}
 
 {{- $items := slice -}}
 {{- if and $homeTeam $awayTeam -}}
-  {{- $args := dict "Home" $homeTeam "Away" $awayTeam "In" $countryIn -}}
-  {{- $items = $items | append (dict "q" (i18n "faq_match_q_where" $args) "a" (i18n "faq_match_a_where" $args)) -}}
+  {{- $chNames := slice -}}
+  {{- if $slug -}}
+    {{- $chGroups := partial "cfcdata/channels.html" (dict "slug" $slug) -}}
+    {{- range $chGroups -}}
+      {{- range .channels -}}
+        {{- $chName := strings.TrimSpace (printf "%v" (.name | default "")) -}}
+        {{- if $chName -}}
+          {{- $chNames = $chNames | append $chName -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $chNames = uniq $chNames -}}
+  {{- end -}}
+
+  {{- if $kickoff -}}
+    {{- $dateStr := partial "time/format.html" (dict "t" $kickoff "style" "dayHeading") -}}
+    {{- $timeStr := partial "time/format.html" (dict "t" $kickoff "style" "time") -}}
+    {{- $zone := partial "time/zone.html" $kickoff -}}
+    {{- $zoneTxt := $zone.label -}}
+    {{- if $zone.offset }}{{ $zoneTxt = printf "%s (%s)" $zone.label $zone.offset }}{{ end -}}
+    {{- if gt (len $chNames) 0 -}}
+      {{- $chList := delimit (first 6 $chNames) ", " -}}
+      {{- $args := dict "Home" $homeTeam "Away" $awayTeam "In" $countryIn "Date" $dateStr "Time" $timeStr "Zone" $zoneTxt "Channels" $chList -}}
+      {{- $items = $items | append (dict "q" (i18n "faq_match_q_where" $args) "a" (i18n "faq_match_a_where_confirmed" $args)) -}}
+    {{- else -}}
+      {{- $args := dict "Home" $homeTeam "Away" $awayTeam "In" $countryIn "Date" $dateStr "Time" $timeStr "Zone" $zoneTxt -}}
+      {{- $items = $items | append (dict "q" (i18n "faq_match_q_where" $args) "a" (i18n "faq_match_a_where_tba" $args)) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $args := dict "Home" $homeTeam "Away" $awayTeam "In" $countryIn -}}
+    {{- $items = $items | append (dict "q" (i18n "faq_match_q_where" $args) "a" (i18n "faq_match_a_where" $args)) -}}
+  {{- end -}}
 {{- else -}}
   {{- $items = $items | append (dict "q" (i18n "faq_q1") "a" (i18n "faq_a1")) -}}
 {{- end -}}

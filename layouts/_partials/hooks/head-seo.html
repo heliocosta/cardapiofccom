@@ -6,4 +6,13 @@
 {{ partial "seo/hreflang.html" $a }}
 {{ partial "seo/opengraph.html" $a }}
 {{ partial "seo/twitter.html" $a }}
+{{ partialCached "site-verifications.html" . }}
+{{- if and (not $ctx.noindex) (or .IsHome (eq .Section "blog")) -}}
+  {{- with site.GetPage "/blog" -}}
+    {{- $blogTitle := .Title | default "Blog" -}}
+    {{- with .OutputFormats.Get "RSS" -}}
+<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} — {{ $blogTitle }}" href="{{ .Permalink }}" />
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{ if not $ctx.noindex }}{{ partial "seo/jsonld.html" $a }}{{ end }}

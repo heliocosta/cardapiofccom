@@ -17,7 +17,7 @@ defaultContentLanguage = "en"
 # defaultContentLanguageInSubdir need to be true if you want to use the language code as a subdirectory and language specific 404 page
 defaultContentLanguageInSubdir = false
 disableDefaultLanguageRedirect = true
-disableKinds = ["taxonomy", "term", "RSS"]
+disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 ########################### Services #############################

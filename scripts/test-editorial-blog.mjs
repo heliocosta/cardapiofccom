@@ -683,7 +683,20 @@ test("cloudflare/redirect-rules.json matches /blog, /blog/, and /blog/* across a
     assert.ok(expr.includes('http.request.uri.path eq "/blog/"'), `${rule.description}: missing eq "/blog/"`);
     assert.ok(expr.includes('starts_with(http.request.uri.path, "/blog/")'), `${rule.description}: missing starts_with("/blog/")`);
 
-    for (const bot of ["Googlebot", "bingbot", "OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot"]) {
+    for (const bot of [
+      "Googlebot",
+      "bingbot",
+      "BingPreview",
+      "OAI-SearchBot",
+      "GPTBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Google-Extended",
+    ]) {
       assert.ok(expr.includes(`http.user_agent contains "${bot}"`), `${rule.description}: missing bot exclusion ${bot}`);
     }
     assert.ok(expr.includes('not http.request.uri.query contains "edition="'), `${rule.description}: missing edition= query opt-out`);

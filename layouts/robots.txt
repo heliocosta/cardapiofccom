@@ -1,3 +1,43 @@
+# Allow OpenAI Search & user-triggered citation fetches
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /*?q=
+Disallow: /analytics-fixture/
+Disallow: /styleguide/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /*?q=
+Disallow: /analytics-fixture/
+Disallow: /styleguide/
+
+# Allow Anthropic Claude Search & user-triggered citation fetches
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /*?q=
+Disallow: /analytics-fixture/
+Disallow: /styleguide/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /*?q=
+Disallow: /analytics-fixture/
+Disallow: /styleguide/
+
+# Allow Perplexity Search & user-triggered citation fetches
+User-agent: PerplexityBot
+Allow: /
+Disallow: /*?q=
+Disallow: /analytics-fixture/
+Disallow: /styleguide/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /*?q=
+Disallow: /analytics-fixture/
+Disallow: /styleguide/
+
+# Default crawler policy (includes Googlebot, bingbot, GPTBot, ClaudeBot, Google-Extended)
 User-agent: *
 Allow: /
 Disallow: /*?q=

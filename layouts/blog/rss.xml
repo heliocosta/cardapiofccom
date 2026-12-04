@@ -1,0 +1,36 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{- $pages := where .Pages ".Params.noindex" "ne" true -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $ed := partialCached "edition/current.html" . site.Language.Lang -}}
+{{- $title := .Title | default (printf "%s Blog" $ed.title) -}}
+{{- $desc := .Description | default .Params.description | default $ed.description -}}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ $desc }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale | default site.Language.Lang }}</language>
+    {{- with site.Params.analytics.privacy.contact_email }}
+    <managingEditor>{{ . }} (CardápioFC)</managingEditor>
+    <webMaster>{{ . }} (CardápioFC)</webMaster>
+    {{- end }}
+    {{- if gt (len $pages) 0 }}
+    <lastBuildDate>{{ (index $pages 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- else if not .Date.IsZero }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ (.Description | default .Params.description | default .Summary) | html }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

@@ -19,7 +19,7 @@ theme_switcher = true
 theme_default = "system" # available options [light/dark/system]
 # google tag manager, see https://developers.google.com/tag-manager/
 google_tag_manager = "" # must stay empty (GA4 is configured in [analytics]; no GTM container is delivered)
-google_adsense = "" # must stay empty: CardápioFC contains zero ads
+google_adsense = "" # must stay empty: the cardapiofc.com website serves zero ads
 # custom script on header, example: custom_script= "<script>console.log(\"Hello World\")</script>"
 custom_script = ""
 # copyright
@@ -38,8 +38,27 @@ generate_llms_txt = true
 generate_llms_full_txt = true
 # Limit to specific paths (e.g. "/about/", "/blog/*", "/blog/**"). Empty = all pages.
 include = []
-# Exclude specific paths (same wildcard formats as include). Include takes priority on conflicts.
-exclude = ["/search/**", "/favourites/**", "/my_agenda/**", "/settings/**", "/*/search/**", "/*/favourites/**", "/*/my_agenda/**", "/*/settings/**"]
+# Exclude specific paths (prefix wildcards /** and /* only — Hugo module matches literally).
+exclude = [
+  "/search/**", "/favourites/**", "/my_agenda/**", "/settings/**",
+  "/match/**", "/team/**", "/leagues/*", "/channels/*",
+  "/en-gb/search/**", "/en-gb/favourites/**", "/en-gb/my_agenda/**", "/en-gb/settings/**",
+  "/en-gb/match/**", "/en-gb/team/**", "/en-gb/leagues/*", "/en-gb/channels/*",
+  "/en-ie/search/**", "/en-ie/favourites/**", "/en-ie/my_agenda/**", "/en-ie/settings/**",
+  "/en-ie/match/**", "/en-ie/team/**", "/en-ie/leagues/*", "/en-ie/channels/*",
+  "/pt-br/search/**", "/pt-br/favourites/**", "/pt-br/my_agenda/**", "/pt-br/settings/**",
+  "/pt-br/match/**", "/pt-br/team/**", "/pt-br/leagues/*", "/pt-br/channels/*",
+  "/pt-pt/search/**", "/pt-pt/favourites/**", "/pt-pt/my_agenda/**", "/pt-pt/settings/**",
+  "/pt-pt/match/**", "/pt-pt/team/**", "/pt-pt/leagues/*", "/pt-pt/channels/*",
+  "/es-ar/search/**", "/es-ar/favourites/**", "/es-ar/my_agenda/**", "/es-ar/settings/**",
+  "/es-ar/match/**", "/es-ar/team/**", "/es-ar/leagues/*", "/es-ar/channels/*",
+  "/en-us/search/**", "/en-us/favourites/**", "/en-us/my_agenda/**", "/en-us/settings/**",
+  "/en-us/match/**", "/en-us/team/**", "/en-us/leagues/*", "/en-us/channels/*",
+  "/zh-cn/search/**", "/zh-cn/favourites/**", "/zh-cn/my_agenda/**", "/zh-cn/settings/**",
+  "/zh-cn/match/**", "/zh-cn/team/**", "/zh-cn/leagues/*", "/zh-cn/channels/*",
+  "/ja/search/**", "/ja/favourites/**", "/ja/my_agenda/**", "/ja/settings/**",
+  "/ja/match/**", "/ja/team/**", "/ja/leagues/*", "/ja/channels/*"
+]
 
 # seo meta data for OpenGraph / Twitter Card
 # seo module: https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/basic-seo
@@ -69,7 +88,7 @@ button = "I Accept"
 
 
 ########################## analytics-consent ########################
-# All measurement and consent settings (ads are completely disabled).
+# All measurement and consent settings (website ads are completely disabled).
 [analytics]
 ga4_id = "G-667SFTMKPH"      # single GA4 measurement ID for all editions; empty disables GA4
 cf_web_analytics = "off"     # "embedded" (beacon + token) | "zone" (automatic injection at Cloudflare) | "off"

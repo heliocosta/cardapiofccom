@@ -114,7 +114,7 @@
           id="pane-day-{{ $uid }}-{{ $dayKey }}"
           aria-labelledby="tab-day-{{ $uid }}-{{ $dayKey }}"
           data-cfc-pane="{{ $dayKey }}"
-          class="cfc-day-pane{{ if not $isActive }} hidden{{ end }}"
+          class="cfc-day-pane"
         >
           {{ partial "cfc/date-group.html" (dict "matches" $dayItems "day" $dayKey "headingLevel" $hl "card" (dict "showChannels" false "showLeague" $showLeague) "disableSort" $popularFirst) }}
         </div>
@@ -129,17 +129,23 @@
         container.dataset.cfcInit = '1';
         var tabs = container.querySelectorAll('[data-cfc-tab]');
         var panes = container.querySelectorAll('[data-cfc-pane]');
+        function activate(target) {
+          tabs.forEach(function(t) {
+            var on = t.getAttribute('data-cfc-tab') === target;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.classList.toggle('is-active', on);
+          });
+          panes.forEach(function(pane) {
+            pane.classList.toggle('hidden', pane.getAttribute('data-cfc-pane') !== target);
+          });
+        }
+        var initialTab = container.querySelector('[data-cfc-tab][aria-selected="true"]') || tabs[0];
+        if (initialTab) {
+          activate(initialTab.getAttribute('data-cfc-tab'));
+        }
         tabs.forEach(function(tab) {
           tab.addEventListener('click', function() {
-            var target = tab.getAttribute('data-cfc-tab');
-            tabs.forEach(function(t) {
-              var on = t === tab;
-              t.setAttribute('aria-selected', on ? 'true' : 'false');
-              t.classList.toggle('is-active', on);
-            });
-            panes.forEach(function(pane) {
-              pane.classList.toggle('hidden', pane.getAttribute('data-cfc-pane') !== target);
-            });
+            activate(tab.getAttribute('data-cfc-tab'));
           });
         });
       });
