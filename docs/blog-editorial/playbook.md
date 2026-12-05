@@ -122,6 +122,16 @@ Every edition of an article should be structured for both human skimmers and AI 
   - Zero broadcaster logos, channel bugs, or live match broadcast stills/screenshots.
 - **OG file-size budget (`<= 300,000` bytes)**: Hugo Pipes crops and encodes the source image into a `1200x630` JPEG at `q80` for `og:image`, and `pnpm check:seo` (`scripts/check-seo-social.mjs`, `OG_MAX = 300000`) fails the build if that JPEG exceeds `300,000` bytes. Prompt for **clean editorial vector/flat illustration style** with restrained visual noise, smooth gradients or solid color fields, and minimal fine grain so JPEG compression remains compact.
 
+#### CardápioFC House Editorial Visual Style (Mandatory Going Forward)
+Every new cover illustration across the website blog and Medium cross-posts must follow this uniform visual identity while tailoring the scene/objects to each article's specific topic:
+- **Art direction**: Warm mid-century modern editorial matte gouache / clean flat-vector illustration (Monocle / New Yorker magazine editorial feel) with crisp geometric shadow planes and soft diagonal daylight/sunbeam washes.
+- **Signature color palette**:
+  - **Light base & highlights**: Sun-washed warm ivory / cream (`#F5EFE2`, `#FAF6EC`, `#EFE7D4`).
+  - **Signature greens**: Deep botanical/forest green (`#17472F`, `#1E563B`), olive/moss green (`#547533`, `#66853C`), and sunlit pitch/sage green (`#88B96B`, `#A7CE82`).
+  - **Warm accents**: Honey ochre / mustard amber (`#DE9A2E`, `#E9AE43`), terracotta / burnt sienna (`#B94A2A`, `#C95B35`), and warm walnut / oak wood brown (`#8C5835`, `#B47E4D`).
+- **Linework & restraint**: Refined, minimal, thin dark-forest/espresso (`#162A1F`) structural lines only where needed; forms defined primarily by flat tonal color blocking and clean color contrast rather than heavy black outlines. **Never** use dark midnight-navy backgrounds, neon blue/cyan glow, or cold dark-mode tech gradients.
+- **Scene originality**: Keep the colors, lighting, and rendering consistent across every post while adapting the depicted objects and architecture to the specific competition, rights story, or guide.
+
 ---
 
 ## 4. Nine-Edition Regional Adaptation Matrix

@@ -2,12 +2,12 @@
 title: "Final da Copa do Brasil 2026: 5 Canais Oficiais no Domingo e o Novo Ciclo de R$ 4 Bilhões em 2027"
 description: "Grêmio x Palmeiras fecha o ciclo 2023–2026 em 5 canais oficiais. Em 31 dias, o acordo de R$ 4 bi divide a Copa do Brasil entre Globo, Prime Video e ESPN."
 date: "2026-12-04T21:15:00Z"
-lastmod: "2026-12-04T21:15:00Z"
+lastmod: "2026-12-05T11:30:00Z"
 translationKey: "blog-final-copa-do-brasil-2026-transmissao-e-novo-ciclo-2027"
 pillar: "rights-changes"
 regional_only: true
 image: "images/blog/final-copa-do-brasil-2026-transmissao-e-novo-ciclo-2027.png"
-image_alt: "Ilustração editorial em estilo flat de um estádio estilizado em Brasília conectado por sinais de TV aberta, TV fechada e streaming em televisão e celular"
+image_alt: "Ilustração editorial em tons quentes de creme, verde-floresta, ocre e terracota mostrando um estádio circular estilizado conectado por ondas de transmissão a uma TV, tablet e celular"
 faq:
   - q: "Onde assistir à final da Copa do Brasil 2026 entre Grêmio e Palmeiras?"
     a: "A decisão deste domingo, 6 de dezembro de 2026, às 16h (horário de Brasília), tem cinco transmissões oficiais no Brasil: TV Globo (TV aberta e sinal gratuito no Globoplay), ge TV (gratuita no YouTube e plataformas do Grupo Globo), SporTV (TV fechada, com opção 4K), Premiere (pay-per-view, com opção 4K e sinal alternativo do Charla) e Amazon Prime Video."
