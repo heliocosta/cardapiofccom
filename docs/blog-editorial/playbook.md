@@ -78,7 +78,8 @@ Every edition of an article should be structured for both human skimmers and AI 
 1. **Answer-First Opening Paragraph**:
    - Open directly below the frontmatter (before the first `##` heading) with a **2–3 sentence** direct summary answering the reader's core question immediately.
    - Include concrete, verified facts (competition scope, regional broadcast structure, or core workflow takeaway) so search snippets and AI citations can quote the lead verbatim.
-2. **Scannable Heading Hierarchy**:
+2. **Scannable Heading Hierarchy & Sentence Case**:
+   - **Sentence case (mandatory going forward)**: Write article `title`, Medium `Title`/`Subtitle`, and all `##`/`###` section headings in **Sentence case** across Latin-script editions—capitalize only the first word, proper nouns, official competition/club/broadcaster names, and acronyms (`TV`, `UEFA`, `CBF`, `UK`, `US`, `UTC`; e.g., `"Where to watch live football: official TV & streaming guide"` and `"Onde assistir à final da Copa do Brasil 2026"`, not Title Case).
    - Use descriptive `##` section headings and `###` subheadings where helpful. (Never use `#` / `<h1>` in Markdown body; the article template renders `<h1>` from `title`.)
    - Keep paragraphs focused (2–4 sentences each) and front-load key facts in each section.
 3. **Factual Tables or Structured Bullet Lists**:
