@@ -183,6 +183,7 @@ draft: false
 - `translationKey` must be identical across all 9 editions, non-empty ASCII without whitespace, following `blog-{slug}`.
 - `image` must be identical across all 9 editions (`images/blog/{slug}.png`).
 - `draft` must be boolean `false` across all 9 editions when publishing.
+- Optional `regional_only: true` marks intentional single-market posts (bypassing the 9-edition parity requirement in `scripts/validate-blog.mjs` and expecting 0 `hreflang` alternates in `scripts/check-seo-social.mjs`).
 - Markdown body must be non-empty in every edition.
 
 ### Forbidden Syntax & Content Rules

@@ -760,6 +760,10 @@ function validateArticleEntry(entry, rootDir, assetsDir, imageCache, errors) {
     errors.push(`${relPath}: "draft" must be a boolean (true or false)`);
   }
 
+  if (data.regional_only !== undefined && typeof data.regional_only !== 'boolean') {
+    errors.push(`${relPath}: optional "regional_only" field must be a boolean (true or false)`);
+  }
+
   if (!isNonEmptyString(body)) {
     errors.push(`${relPath}: Markdown body content must not be empty`);
   }
@@ -951,13 +955,33 @@ export function validateBlog({ rootDir = DEFAULT_ROOT_DIR } = {}) {
       );
     }
 
-    const missingEditions = editions
-      .map((ed) => ed.code)
-      .filter((code) => !editionEntries.has(code));
-    if (missingEditions.length > 0) {
-      errors.push(
-        `Article "${slug}" is missing in ${missingEditions.length} edition(s): ${missingEditions.join(', ')}`
-      );
+    const regionalValues = new Map();
+    for (const [edCode, item] of editionEntries.entries()) {
+      if (typeof item.data.regional_only === 'boolean') {
+        regionalValues.set(edCode, item.data.regional_only);
+      } else if (item.data.regional_only === undefined) {
+        regionalValues.set(edCode, false);
+      }
+    }
+    const uniqueRegionalFlags = new Set(regionalValues.values());
+    if (uniqueRegionalFlags.size > 1) {
+      const summary = [...regionalValues.entries()]
+        .map(([edCode, val]) => `${edCode}=${val}`)
+        .join(', ');
+      errors.push(`Regional scope mismatch for slug "${slug}": ${summary}`);
+    }
+    const isRegionalOnly =
+      uniqueRegionalFlags.size === 1 && uniqueRegionalFlags.has(true);
+
+    if (!isRegionalOnly) {
+      const missingEditions = editions
+        .map((ed) => ed.code)
+        .filter((code) => !editionEntries.has(code));
+      if (missingEditions.length > 0) {
+        errors.push(
+          `Article "${slug}" is missing in ${missingEditions.length} edition(s): ${missingEditions.join(', ')}`
+        );
+      }
     }
 
     const translationKeys = new Map();

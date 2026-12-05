@@ -24,6 +24,23 @@ topics:
       - "official tv and streaming channel discovery by regional edition"
       - "focused regional matchday agenda, favourites, and kick-off alerts vs broad global portal"
       - "local time-zone schedule accuracy across nine editions"
+  - slug: "final-copa-do-brasil-2026-transmissao-e-novo-ciclo-2027"
+    published_at: "2026-12-04T21:15:00Z"
+    pillar: "rights-changes"
+    regional_only: true
+    editions:
+      - "pt-br"
+    title: "Final da Copa do Brasil 2026: 5 Canais Oficiais no Domingo e o Novo Ciclo de R$ 4 Bilhões em 2027"
+    medium_edition: "pt-br"
+    medium_canonical_url: "https://cardapiofc.com/pt-br/blog/final-copa-do-brasil-2026-transmissao-e-novo-ciclo-2027/"
+    medium_draft_file: "/Users/heliocosta/.gemini/config/sidecars/cardapiofc-seasonal-league-blog/medium-drafts/final-copa-do-brasil-2026-transmissao-e-novo-ciclo-2027.pt-br.md"
+    medium_status: "published"
+    medium_url: "https://medium.com/@helio.costa/final-da-copa-do-brasil-2026-5-canais-oficiais-no-domingo-e-o-novo-ciclo-de-r-4-bilh%C3%B5es-em-2027-9367574e1914"
+    angles:
+      - "grêmio x palmeiras na final única de 6 de dezembro de 2026 às 16h no mané garrincha em cinco transmissões oficiais"
+      - "premiação recorde de R$ 78 milhões ao campeão, 68.600 ingressos esgotados e biometria facial obrigatória"
+      - "transição do contrato 2023-2026 para o ciclo 2027-2030 de R$ 4 bilhões entre globo, amazon prime video e espn/disney+"
+      - "impacto no bolso do torcedor brasileiro comparando 2026 (2 ecossistemas) vs 2027 (3 ecossistemas)"
 scheduled_topics:
   - slug: "where-to-watch-supercoppa-italiana-2026-27"
     league_uuid: "5c01f494-13fc-4142-b278-410541656764"

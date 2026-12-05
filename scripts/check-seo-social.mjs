@@ -228,6 +228,45 @@ function readImageDimensions(filePath) {
   return null;
 }
 
+function getBlogPostEditions(blogPostUrlsByEdition, postPathSuffix) {
+  return EDITIONS.filter((e) => {
+    const urls = blogPostUrlsByEdition?.get(e);
+    return urls && urls.has(`${BASE}${e ? e + "/" : ""}${postPathSuffix}`);
+  });
+}
+
+function verifyBlogPostAlternates(label, links, postPathSuffix, presentEditions, fail) {
+  if (presentEditions.length <= 1) {
+    if (links.length !== 0) {
+      fail(`${label}: single-edition blog post must emit 0 hreflang alternate links, found ${links.length}`);
+    }
+    return;
+  }
+  if (presentEditions.length === EDITIONS.length) {
+    verifyReciprocalAlternates(label, links, postPathSuffix, fail);
+    return;
+  }
+  const hasGlobal = presentEditions.includes("");
+  const expectedCount = presentEditions.length + (hasGlobal ? 1 : 0);
+  if (links.length !== expectedCount) {
+    fail(`${label}: expected ${expectedCount} hreflang links, found ${links.length}`);
+  }
+  if (hasGlobal) {
+    const xd = links.filter((a) => a.lang === "x-default");
+    const globalHref = `${BASE}${postPathSuffix}`;
+    if (xd.length !== 1 || xd[0].href !== globalHref) {
+      fail(`${label}: expected x-default -> ${globalHref}`);
+    }
+  }
+  for (const e of presentEditions) {
+    const expectedLocale = EDITION_LOCALES[e];
+    const expectedHref = `${BASE}${e ? e + "/" : ""}${postPathSuffix}`;
+    if (!links.some((a) => a.lang === expectedLocale && a.href === expectedHref)) {
+      fail(`${label}: missing reciprocal hreflang=${expectedLocale} -> ${expectedHref}`);
+    }
+  }
+}
+
 function verifyReciprocalAlternates(label, links, pathSuffix, fail) {
   const expectedTotal = EDITIONS.length + 1;
   if (links.length !== expectedTotal) {
@@ -363,7 +402,7 @@ function verifyTwitterCardTags(rel, metaTags, expectedOgImage, fail) {
   }
 }
 
-function verifySampledPage(entry, { rootDir, urlToFile, fileToUrl, read, fail, warn, stats, blogHubMetaByEdition }) {
+function verifySampledPage(entry, { rootDir, urlToFile, fileToUrl, read, fail, warn, stats, blogHubMetaByEdition, blogPostUrlsByEdition }) {
   const { f, rel, html, kind, edition, metaTags, linkTags } = entry;
   if (!metaTags.some((a) => (a["http-equiv"] || "").toLowerCase() === "content-language")) {
     fail(`${rel}: missing content-language meta tag`);
@@ -401,7 +440,11 @@ function verifySampledPage(entry, { rootDir, urlToFile, fileToUrl, read, fail, w
     } else if (kind === "blog-post") {
       const subRel = edition ? rel.slice(edition.length + 1) : rel;
       const postPathSuffix = subRel.replace(/index\.html$/, "");
-      verifyReciprocalAlternates(`${rel} (blog post)`, alts, postPathSuffix, fail);
+      const presentEditions = getBlogPostEditions(blogPostUrlsByEdition, postPathSuffix);
+      verifyBlogPostAlternates(`${rel} (blog post)`, alts, postPathSuffix, presentEditions, fail);
+      if (presentEditions.length <= 1 && ogLocaleAlts.length !== 0) {
+        fail(`${rel}: single-edition blog post must emit 0 og:locale:alternate meta tags, found ${ogLocaleAlts.length}`);
+      }
       if (ogTypes.length !== 1 || ogTypes[0] !== "article") {
         fail(`${rel}: blog post expected og:type "article", found ${JSON.stringify(ogTypes)}`);
       }
@@ -630,7 +673,8 @@ function verifySitemaps({ pubDir, urlToFile, read, channelDetailUrlsByEdition, b
           } else {
             sitemapBlogPostLocs.add(locUrl);
             const postPathSuffix = locUrl.slice(`${BASE}${smEd ? smEd + "/" : ""}`.length);
-            verifyReciprocalAlternates(`${smRel} (blog post <url> ${locUrl})`, xhtmlLinks, postPathSuffix, fail);
+            const presentEditions = getBlogPostEditions(blogPostUrlsByEdition, postPathSuffix);
+            verifyBlogPostAlternates(`${smRel} (blog post <url> ${locUrl})`, xhtmlLinks, postPathSuffix, presentEditions, fail);
           }
         }
       } else if (channelDetailLocRe.test(locUrl)) {
@@ -792,7 +836,7 @@ export function runSeoChecks({ pubDir = defaultPub, rootDir = defaultRoot } = {}
   }
 
   for (const entry of sampled) {
-    verifySampledPage(entry, { rootDir, urlToFile, fileToUrl, read, fail, warn, stats, blogHubMetaByEdition });
+    verifySampledPage(entry, { rootDir, urlToFile, fileToUrl, read, fail, warn, stats, blogHubMetaByEdition, blogPostUrlsByEdition });
   }
 
   // social images
