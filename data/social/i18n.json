@@ -1,0 +1,79 @@
+{
+  "en-GB": {
+    "headerTitle": "{flag} ⚽ UK Football on TV — {dateLabel} ({zoneLabel})",
+    "headerSummary": "📺 {matchCount} live matches across {leagueCount} competitions on official UK channels.",
+    "headerPrompt": "Browse today's fixtures and broadcasters by league below 👇",
+    "overnightMode": "suffix",
+    "overnightToken": " (+1)",
+    "vsSeparator": "vs",
+    "moreInApp": "+{count} more matches in the app",
+    "ctaMoreLeagues": "🗓️ +{extraLeagues} more competitions on today's full slate.",
+    "ctaBody": "📲 Get kick-off alerts & official UK channels in the CardápioFC app:\n🍎 iOS: {iosUrl}\n🤖 Android: {androidUrl}"
+  },
+  "en-IE": {
+    "headerTitle": "{flag} ⚽ Live Football on TV in Ireland — {dateLabel} ({zoneLabel})",
+    "headerSummary": "📺 {matchCount} fixtures across {leagueCount} competitions on official Irish broadcasters.",
+    "headerPrompt": "Matchday schedule and channels broken down by competition 👇",
+    "overnightMode": "suffix",
+    "overnightToken": " (+1)",
+    "vsSeparator": "vs",
+    "moreInApp": "+{count} more fixtures in the app",
+    "ctaMoreLeagues": "🗓️ +{extraLeagues} additional competitions available today.",
+    "ctaBody": "📲 Download CardápioFC for kick-off reminders & official Irish channels:\n🍎 iOS: {iosUrl}\n🤖 Android: {androidUrl}"
+  },
+  "pt-BR": {
+    "headerTitle": "{flag} ⚽ Futebol hoje na TV — {dateLabel} ({zoneLabel})",
+    "headerSummary": "📺 {matchCount} jogos em {leagueCount} competições nos canais oficiais do Brasil.",
+    "headerPrompt": "Veja os horários e onde assistir por campeonato na sequência 👇",
+    "overnightMode": "suffix",
+    "overnightToken": " (+1)",
+    "vsSeparator": "x",
+    "moreInApp": "+{count} jogos no app",
+    "ctaMoreLeagues": "🗓️ +{extraLeagues} outras competições na agenda de hoje.",
+    "ctaBody": "📲 Baixe o app CardápioFC para alertas de início e canais oficiais:\n🍎 iOS: {iosUrl}\n🤖 Android: {androidUrl}"
+  },
+  "pt-PT": {
+    "headerTitle": "{flag} ⚽ Futebol na TV hoje em Portugal — {dateLabel} ({zoneLabel})",
+    "headerSummary": "📺 {matchCount} jogos em {leagueCount} competições com transmissão oficial em Portugal.",
+    "headerPrompt": "Horários e canais organizados por competição na thread 👇",
+    "overnightMode": "suffix",
+    "overnightToken": " (+1)",
+    "vsSeparator": "vs",
+    "moreInApp": "+{count} jogos na app",
+    "ctaMoreLeagues": "🗓️ +{extraLeagues} outras competições disponíveis hoje.",
+    "ctaBody": "📲 Descarregue a app CardápioFC para alertas e canais oficiais:\n🍎 iOS: {iosUrl}\n🤖 Android: {androidUrl}"
+  },
+  "es-AR": {
+    "headerTitle": "{flag} ⚽ Fútbol hoy por TV en Argentina — {dateLabel} ({zoneLabel})",
+    "headerSummary": "📺 {matchCount} partidos de {leagueCount} torneos en señales oficiales de Argentina.",
+    "headerPrompt": "Horarios y canales oficiales por competencia en este hilo 👇",
+    "overnightMode": "suffix",
+    "overnightToken": " (+1)",
+    "vsSeparator": "vs",
+    "moreInApp": "+{count} partidos más en la app",
+    "ctaMoreLeagues": "🗓️ +{extraLeagues} torneos más en la agenda de hoy.",
+    "ctaBody": "📲 Descargá la app CardápioFC para alertas y canales oficiales:\n🍎 iOS: {iosUrl}\n🤖 Android: {androidUrl}"
+  },
+  "en-US": {
+    "headerTitle": "{flag} ⚽ Today's Soccer TV & Streaming Schedule — {dateLabel} ({zoneLabel})",
+    "headerSummary": "📺 {matchCount} matches across {leagueCount} leagues on official US networks & apps.",
+    "headerPrompt": "League-by-league kick-offs and broadcast guide in the thread 👇",
+    "overnightMode": "suffix",
+    "overnightToken": " (+1)",
+    "vsSeparator": "vs",
+    "moreInApp": "+{count} more games in the app",
+    "ctaMoreLeagues": "🗓️ +{extraLeagues} more leagues streaming today.",
+    "ctaBody": "📲 Download CardápioFC for game-time alerts & official US streams:\n🍎 iOS: {iosUrl}\n🤖 Android: {androidUrl}"
+  },
+  "ja": {
+    "headerTitle": "{flag} ⚽ 本日のサッカー中継・配信予定 — {dateLabel}（{zoneLabel}）",
+    "headerSummary": "📺 全{leagueCount}大会・{matchCount}試合の公式放送・配信スケジュール。",
+    "headerPrompt": "大会別のキックオフ時刻と視聴チャンネルはスレッドへ 👇",
+    "overnightMode": "prefix",
+    "overnightToken": "翌",
+    "vsSeparator": "vs",
+    "moreInApp": "他{count}試合はアプリで確認",
+    "ctaMoreLeagues": "🗓️ 他{extraLeagues}大会の予定も公開中。",
+    "ctaBody": "📲 試合開始通知や公式配信リンクはCardápioFCアプリで:\n🍎 iOS: {iosUrl}\n🤖 Android: {androidUrl}"
+  }
+}

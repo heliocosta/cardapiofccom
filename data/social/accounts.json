@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "baseUrl": "https://cardapiofc.com",
+  "appLinks": {
+    "ios": "https://apps.apple.com/app/id6745226833",
+    "android": "https://play.google.com/store/apps/details?id=br.com.cardapiofutebol"
+  },
+  "sharedAccounts": {
+    "bluesky": {
+      "handle": "cardapiofc.com",
+      "feedHostname": "cardapiofc-bsky-feeds.helio-costa.workers.dev",
+      "autoFollowTagged": true
+    },
+    "threads": {
+      "handle": "cardapiofc"
+    }
+  },
+  "defaults": {
+    "postHourLocal": 8,
+    "catchUpEndHourLocal": 16,
+    "windowHours": 24,
+    "maxLeaguesPerThread": 7,
+    "maxPostsPerLeague": 2,
+    "maxChannelsPerMatch": 3,
+    "enableMentions": true,
+    "maxMentionsPerPost": {
+      "x": 6,
+      "threads": 10,
+      "bluesky": 10
+    },
+    "autoFollowTagged": {
+      "bluesky": true,
+      "maxPerRun": 10
+    },
+    "includeUtm": true
+  },
+  "countries": {
+    "GB": {
+      "edition": "en-gb",
+      "locale": "en-GB",
+      "timeZone": "Europe/London",
+      "zoneLabel": "UK time",
+      "flag": "🇬🇧",
+      "domesticCountryCodes": ["GB"],
+      "priorityLeagueSlugs": [
+        "premier-league",
+        "uefa-champions-league",
+        "fa-cup",
+        "efl-cup",
+        "championship",
+        "scottish-premiership",
+        "uefa-europa-league"
+      ],
+      "platforms": {
+        "bluesky": { "enabled": true, "handle": "" },
+        "threads": { "enabled": false, "handle": "" },
+        "x": { "enabled": false, "handle": "" }
+      },
+      "threadsTopicTag": "CardapioFC UK",
+      "blueskyFeed": {
+        "rkey": "cardapiofc-gb",
+        "displayName": "🇬🇧 CardápioFC UK",
+        "description": "Daily UK football on TV & streaming (UK time). Official UK broadcasters only."
+      }
+    },
+    "IE": {
+      "edition": "en-ie",
+      "locale": "en-IE",
+      "timeZone": "Europe/Dublin",
+      "zoneLabel": "Irish time",
+      "flag": "🇮🇪",
+      "domesticCountryCodes": ["IE"],
+      "priorityLeagueSlugs": [
+        "league-of-ireland-premier-division",
+        "fai-cup",
+        "premier-league",
+        "uefa-champions-league",
+        "championship",
+        "scottish-premiership",
+        "uefa-europa-league"
+      ],
+      "platforms": {
+        "bluesky": { "enabled": true, "handle": "" },
+        "threads": { "enabled": false, "handle": "" },
+        "x": { "enabled": false, "handle": "" }
+      },
+      "threadsTopicTag": "CardapioFC Ireland",
+      "blueskyFeed": {
+        "rkey": "cardapiofc-ie",
+        "displayName": "🇮🇪 CardápioFC Ireland",
+        "description": "Daily live football on TV & streaming in Ireland (Irish time). Official Irish channels only."
+      }
+    },
+    "BR": {
+      "edition": "pt-br",
+      "locale": "pt-BR",
+      "timeZone": "America/Sao_Paulo",
+      "zoneLabel": "horário de Brasília",
+      "flag": "🇧🇷",
+      "domesticCountryCodes": ["BR"],
+      "priorityLeagueSlugs": [
+        "brasileirao-serie-a",
+        "copa-do-brasil",
+        "copa-libertadores",
+        "copa-sudamericana",
+        "copa-sul-americana",
+        "brasileirao-serie-b",
+        "uefa-champions-league",
+        "premier-league"
+      ],
+      "platforms": {
+        "bluesky": { "enabled": true, "handle": "" },
+        "threads": { "enabled": false, "handle": "" },
+        "x": { "enabled": false, "handle": "" }
+      },
+      "threadsTopicTag": "CardapioFC Brasil",
+      "blueskyFeed": {
+        "rkey": "cardapiofc-br",
+        "displayName": "🇧🇷 CardápioFC Brasil",
+        "description": "Agenda diária de futebol ao vivo na TV e streaming no Brasil (horário de Brasília). Só canais oficiais."
+      }
+    },
+    "PT": {
+      "edition": "pt-pt",
+      "locale": "pt-PT",
+      "timeZone": "Europe/Lisbon",
+      "zoneLabel": "hora de Portugal",
+      "flag": "🇵🇹",
+      "domesticCountryCodes": ["PT"],
+      "priorityLeagueSlugs": [
+        "primeira-liga",
+        "taca-de-portugal",
+        "taca-da-liga",
+        "uefa-champions-league",
+        "uefa-europa-league",
+        "premier-league",
+        "la-liga"
+      ],
+      "platforms": {
+        "bluesky": { "enabled": true, "handle": "" },
+        "threads": { "enabled": false, "handle": "" },
+        "x": { "enabled": false, "handle": "" }
+      },
+      "threadsTopicTag": "CardapioFC Portugal",
+      "blueskyFeed": {
+        "rkey": "cardapiofc-pt",
+        "displayName": "🇵🇹 CardápioFC Portugal",
+        "description": "Guia diário de futebol em direto na TV e streaming em Portugal. Apenas canais oficiais."
+      }
+    },
+    "AR": {
+      "edition": "es-ar",
+      "locale": "es-AR",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "zoneLabel": "hora de Argentina",
+      "flag": "🇦🇷",
+      "domesticCountryCodes": ["AR"],
+      "priorityLeagueSlugs": [
+        "argentine-primera-division",
+        "liga-profesional-argentina",
+        "argentine-cup",
+        "copa-argentina",
+        "copa-libertadores",
+        "copa-sudamericana",
+        "primera-nacional",
+        "uefa-champions-league",
+        "premier-league"
+      ],
+      "platforms": {
+        "bluesky": { "enabled": true, "handle": "" },
+        "threads": { "enabled": false, "handle": "" },
+        "x": { "enabled": false, "handle": "" }
+      },
+      "threadsTopicTag": "CardapioFC Argentina",
+      "blueskyFeed": {
+        "rkey": "cardapiofc-ar",
+        "displayName": "🇦🇷 CardápioFC Argentina",
+        "description": "Agenda diaria de fútbol en vivo por TV y streaming en Argentina (hora de Argentina). Señales oficiales."
+      }
+    },
+    "US": {
+      "edition": "en-us",
+      "locale": "en-US",
+      "timeZone": "America/New_York",
+      "zoneLabel": "US Eastern",
+      "flag": "🇺🇸",
+      "domesticCountryCodes": ["US"],
+      "priorityLeagueSlugs": [
+        "mls",
+        "nwsl",
+        "us-open-cup",
+        "concacaf-champions-cup",
+        "liga-mx",
+        "premier-league",
+        "uefa-champions-league"
+      ],
+      "platforms": {
+        "bluesky": { "enabled": true, "handle": "" },
+        "threads": { "enabled": false, "handle": "" },
+        "x": { "enabled": false, "handle": "" }
+      },
+      "threadsTopicTag": "CardapioFC USA",
+      "blueskyFeed": {
+        "rkey": "cardapiofc-us",
+        "displayName": "🇺🇸 CardápioFC USA",
+        "description": "Daily soccer TV & streaming schedule in the USA (US Eastern). Official US networks only."
+      }
+    },
+    "JP": {
+      "edition": "ja",
+      "locale": "ja",
+      "timeZone": "Asia/Tokyo",
+      "zoneLabel": "日本時間",
+      "flag": "🇯🇵",
+      "catchUpEndHourLocal": 18,
+      "domesticCountryCodes": ["JP"],
+      "priorityLeagueSlugs": [
+        "j1-league",
+        "j2-league",
+        "emperor-cup",
+        "j-league-cup",
+        "afc-champions-league-elite",
+        "premier-league",
+        "uefa-champions-league"
+      ],
+      "platforms": {
+        "bluesky": { "enabled": true, "handle": "" },
+        "threads": { "enabled": false, "handle": "" },
+        "x": { "enabled": false, "handle": "" }
+      },
+      "threadsTopicTag": "CardapioFC Japan",
+      "blueskyFeed": {
+        "rkey": "cardapiofc-jp",
+        "displayName": "🇯🇵 CardápioFC 日本",
+        "description": "毎日のサッカーテレビ放送・ネット配信スケジュール（日本時間）。公式放送・配信チャンネルのみ。"
+      }
+    }
+  }
+}

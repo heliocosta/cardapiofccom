@@ -1,0 +1,513 @@
+{
+  "leagues": {
+    "premier-league": {
+      "x": "premierleague",
+      "threads": "premierleague",
+      "bluesky": ""
+    },
+    "championship": {
+      "x": "SkyBetChamp",
+      "threads": "",
+      "bluesky": ""
+    },
+    "fa-cup": {
+      "x": "EmiratesFACup",
+      "threads": "emiratesfacup",
+      "bluesky": ""
+    },
+    "efl-cup": {
+      "x": "Carabao_Cup",
+      "threads": "",
+      "bluesky": ""
+    },
+    "scottish-premiership": {
+      "x": "spfl",
+      "threads": "",
+      "bluesky": ""
+    },
+    "league-of-ireland-premier-division": {
+      "x": "LeagueofIreland",
+      "threads": "leagueofireland",
+      "bluesky": ""
+    },
+    "uefa-champions-league": {
+      "x": "ChampionsLeague",
+      "threads": "championsleague",
+      "bluesky": ""
+    },
+    "champions-league": {
+      "x": "ChampionsLeague",
+      "threads": "championsleague",
+      "bluesky": ""
+    },
+    "uefa-europa-league": {
+      "x": "EuropaLeague",
+      "threads": "europaleague",
+      "bluesky": ""
+    },
+    "la-liga": {
+      "x": "LaLiga",
+      "threads": "laliga",
+      "bluesky": ""
+    },
+    "laliga": {
+      "x": "LaLiga",
+      "threads": "laliga",
+      "bluesky": ""
+    },
+    "saudi-pro-league": {
+      "x": "SPL_EN",
+      "threads": "",
+      "bluesky": ""
+    },
+    "serie-a": {
+      "x": "SerieA",
+      "threads": "seriea",
+      "bluesky": ""
+    },
+    "bundesliga": {
+      "x": "Bundesliga_EN",
+      "threads": "bundesliga",
+      "bluesky": ""
+    },
+    "ligue-1": {
+      "x": "Ligue1_ENG",
+      "threads": "ligue1",
+      "bluesky": {
+        "pt": "ligue1por.bsky.social"
+      }
+    },
+    "brasileirao-serie-a": {
+      "x": "Brasileirao",
+      "threads": "brasileirao",
+      "bluesky": "brasileiraobetano.bsky.social"
+    },
+    "copa-do-brasil": {
+      "x": "CopaDoBrasilCBF",
+      "threads": "copadobrasilcbf",
+      "bluesky": ""
+    },
+    "copa-libertadores": {
+      "x": "Libertadores",
+      "threads": "libertadores",
+      "bluesky": ""
+    },
+    "copa-sul-americana": {
+      "x": "Sudamericana",
+      "threads": "sudamericana",
+      "bluesky": ""
+    },
+    "copa-sudamericana": {
+      "x": "Sudamericana",
+      "threads": "sudamericana",
+      "bluesky": ""
+    },
+    "primeira-liga": {
+      "x": "ligaportugal",
+      "threads": "ligaportugal",
+      "bluesky": ""
+    },
+    "liga-profesional-argentina": {
+      "x": "LigaAFA",
+      "threads": "ligaafa",
+      "bluesky": ""
+    },
+    "argentine-primera-division": {
+      "x": "LigaAFA",
+      "threads": "ligaafa",
+      "bluesky": ""
+    },
+    "mls": {
+      "x": "MLS",
+      "threads": "mls",
+      "bluesky": "mls.bsky.social"
+    },
+    "nwsl": {
+      "x": "NWSL",
+      "threads": "nwsl",
+      "bluesky": "nwslsoccer.com"
+    },
+    "liga-mx": {
+      "x": "LigaBBVAMX",
+      "threads": "ligabbvamx",
+      "bluesky": ""
+    },
+    "j1-league": {
+      "x": "J_League",
+      "threads": "jleaguejp",
+      "bluesky": ""
+    },
+    "j2-league": {
+      "x": "J_League",
+      "threads": "jleaguejp",
+      "bluesky": ""
+    }
+  },
+  "teams": {
+    "arsenal": {
+      "x": "Arsenal",
+      "threads": "arsenal",
+      "bluesky": ""
+    },
+    "chelsea": {
+      "x": "ChelseaFC",
+      "threads": "chelseafc",
+      "bluesky": ""
+    },
+    "manchester-city": {
+      "x": "ManCity",
+      "threads": "mancity",
+      "bluesky": "mancity.com"
+    },
+    "liverpool": {
+      "x": "LFC",
+      "threads": "liverpoolfc",
+      "bluesky": ""
+    },
+    "manchester-united": {
+      "x": "ManUtd",
+      "threads": "manchesterunited",
+      "bluesky": ""
+    },
+    "manchester-utd": {
+      "x": "ManUtd",
+      "threads": "manchesterunited",
+      "bluesky": ""
+    },
+    "tottenham-hotspur": {
+      "x": "SpursOfficial",
+      "threads": "spursofficial",
+      "bluesky": "tottenhamhotspur.com"
+    },
+    "tottenham": {
+      "x": "SpursOfficial",
+      "threads": "spursofficial",
+      "bluesky": "tottenhamhotspur.com"
+    },
+    "everton": {
+      "x": "Everton",
+      "threads": "everton",
+      "bluesky": "evertonfc.com"
+    },
+    "fulham": {
+      "x": "FulhamFC",
+      "threads": "fulhamfc",
+      "bluesky": "fulhamfc.com"
+    },
+    "brentford": {
+      "x": "BrentfordFC",
+      "threads": "brentfordfc",
+      "bluesky": "brentfordfc.com"
+    },
+    "newcastle-united": {
+      "x": "NUFC",
+      "threads": "nufc",
+      "bluesky": ""
+    },
+    "aston-villa": {
+      "x": "AVFCOfficial",
+      "threads": "avfcofficial",
+      "bluesky": ""
+    },
+    "celtic": {
+      "x": "CelticFC",
+      "threads": "celticfc",
+      "bluesky": ""
+    },
+    "rangers": {
+      "x": "RangersFC",
+      "threads": "rangersfc",
+      "bluesky": ""
+    },
+    "shamrock-rovers": {
+      "x": "ShamrockRovers",
+      "threads": "shamrockroversofficial",
+      "bluesky": ""
+    },
+    "bohemians": {
+      "x": "bfcdublin",
+      "threads": "bfcdublin",
+      "bluesky": ""
+    },
+    "flamengo": {
+      "x": "Flamengo",
+      "threads": "flamengo",
+      "bluesky": "flamengo.bsky.social"
+    },
+    "palmeiras": {
+      "x": "Palmeiras",
+      "threads": "palmeiras",
+      "bluesky": ""
+    },
+    "sao-paulo": {
+      "x": "SaoPauloFC",
+      "threads": "saopaulofc",
+      "bluesky": "saopaulofc.net"
+    },
+    "corinthians": {
+      "x": "Corinthians",
+      "threads": "corinthians",
+      "bluesky": ""
+    },
+    "botafogo": {
+      "x": "Botafogo",
+      "threads": "botafogo",
+      "bluesky": "botafogo.com.br"
+    },
+    "atletico-mg": {
+      "x": "Atletico",
+      "threads": "atletico",
+      "bluesky": "atletico.bsky.social"
+    },
+    "atletico-mineiro": {
+      "x": "Atletico",
+      "threads": "atletico",
+      "bluesky": "atletico.bsky.social"
+    },
+    "internacional": {
+      "x": "SCInternacional",
+      "threads": "scinternacional",
+      "bluesky": "internacional.com.br"
+    },
+    "gremio": {
+      "x": "Gremio",
+      "threads": "gremio",
+      "bluesky": "gremiofbpa.bsky.social"
+    },
+    "cruzeiro": {
+      "x": "Cruzeiro",
+      "threads": "cruzeiro",
+      "bluesky": "cruzeiro.com.br"
+    },
+    "fluminense": {
+      "x": "FluminenseFC",
+      "threads": "fluminensefc",
+      "bluesky": "fluminense.com.br"
+    },
+    "vasco-da-gama": {
+      "x": "VascodaGama",
+      "threads": "vascodagama",
+      "bluesky": "vasco.com.br"
+    },
+    "athletico-paranaense": {
+      "x": "AthleticoPR",
+      "threads": "athleticoparanaense",
+      "bluesky": "athletico.com.br"
+    },
+    "benfica": {
+      "x": "SLBenfica",
+      "threads": "slbenfica",
+      "bluesky": ""
+    },
+    "porto": {
+      "x": "FCPorto",
+      "threads": "fcporto",
+      "bluesky": ""
+    },
+    "sporting-cp": {
+      "x": "SportingCP",
+      "threads": "sportingcp",
+      "bluesky": ""
+    },
+    "braga": {
+      "x": "SCBragaOficial",
+      "threads": "scbragaoficial",
+      "bluesky": ""
+    },
+    "boca-juniors": {
+      "x": "BocaJrsOficial",
+      "threads": "bocajrs",
+      "bluesky": ""
+    },
+    "river-plate": {
+      "x": "RiverPlate",
+      "threads": "riverplate",
+      "bluesky": ""
+    },
+    "racing-club": {
+      "x": "RacingClub",
+      "threads": "racingclub",
+      "bluesky": ""
+    },
+    "independiente": {
+      "x": "Independiente",
+      "threads": "caindependiente",
+      "bluesky": ""
+    },
+    "san-lorenzo": {
+      "x": "SanLorenzo",
+      "threads": "sanlorenzo",
+      "bluesky": ""
+    },
+    "real-madrid": {
+      "x": "realmadrid",
+      "threads": "realmadrid",
+      "bluesky": ""
+    },
+    "barcelona": {
+      "x": "FCBarcelona",
+      "threads": "fcbarcelona",
+      "bluesky": ""
+    },
+    "atletico-madrid": {
+      "x": "Atleti",
+      "threads": "atleticodemadrid",
+      "bluesky": ""
+    },
+    "bayern-munich": {
+      "x": "FCBayernEN",
+      "threads": "fcbayern",
+      "bluesky": ""
+    },
+    "fc-bayern": {
+      "x": "FCBayernEN",
+      "threads": "fcbayern",
+      "bluesky": ""
+    },
+    "as-roma": {
+      "x": "ASRomaEN",
+      "threads": "officialasroma",
+      "bluesky": ""
+    },
+    "west-ham": {
+      "x": "WestHam",
+      "threads": "westham",
+      "bluesky": ""
+    },
+    "sheffield-united": {
+      "x": "SheffieldUnited",
+      "threads": "sheffieldunited",
+      "bluesky": ""
+    },
+    "galatasaray": {
+      "x": "GalatasaraySK",
+      "threads": "galatasaray",
+      "bluesky": ""
+    },
+    "al-nassr": {
+      "x": "AlNassrFC_EN",
+      "threads": "alnassr",
+      "bluesky": ""
+    },
+    "bologna": {
+      "x": "BolognaFC1909en",
+      "threads": "bolognafc1909",
+      "bluesky": ""
+    },
+    "alaves": {
+      "x": "Alaves",
+      "threads": "deportivoalaves",
+      "bluesky": ""
+    },
+    "espanyol": {
+      "x": "RCDEspanyol",
+      "threads": "rcdespanyol",
+      "bluesky": ""
+    },
+    "psg": {
+      "x": "PSG_English",
+      "threads": "psg",
+      "bluesky": "psg.fr"
+    },
+    "olympique-lyonnais": {
+      "x": "OL",
+      "threads": "ol",
+      "bluesky": "ol.fr"
+    },
+    "lyon": {
+      "x": "OL",
+      "threads": "ol",
+      "bluesky": "ol.fr"
+    },
+    "arminia-bielefeld": {
+      "x": "arminia",
+      "threads": "arminiaoficial",
+      "bluesky": "arminia.de"
+    },
+    "st-pauli": {
+      "x": "fcstpauli",
+      "threads": "fcstpauli",
+      "bluesky": "fcstpauli.com"
+    },
+    "werder-bremen": {
+      "x": "werderbremen",
+      "threads": "werderbremen",
+      "bluesky": "werder.de"
+    },
+    "eintracht-frankfurt": {
+      "x": "Eintracht",
+      "threads": "eintrachtfrankfurt",
+      "bluesky": "eintracht.de"
+    },
+    "freiburg": {
+      "x": "scfreiburg",
+      "threads": "scfreiburg",
+      "bluesky": "scfreiburg.com"
+    },
+    "stuttgart": {
+      "x": "VfB",
+      "threads": "vfb",
+      "bluesky": "vfb.de"
+    },
+    "wolfsburg": {
+      "x": "VfL_Wolfsburg",
+      "threads": "vfl.wolfsburg",
+      "bluesky": "vfl-wolfsburg.de"
+    },
+    "vfl-wolfsburg": {
+      "x": "VfL_Wolfsburg",
+      "threads": "vfl.wolfsburg",
+      "bluesky": "vfl-wolfsburg.de"
+    },
+    "schalke-04": {
+      "x": "s04",
+      "threads": "s04",
+      "bluesky": "schalke04.de"
+    },
+    "hertha-berlin": {
+      "x": "HerthaBSC",
+      "threads": "herthabsc",
+      "bluesky": "herthabsc.com"
+    },
+    "seattle-sounders": {
+      "x": "SoundersFC",
+      "threads": "soundersfc",
+      "bluesky": "soundersfc.com"
+    },
+    "inter-miami": {
+      "x": "InterMiamiCF",
+      "threads": "intermiamicf",
+      "bluesky": ""
+    },
+    "la-galaxy": {
+      "x": "LAGalaxy",
+      "threads": "lagalaxy",
+      "bluesky": ""
+    },
+    "lafc": {
+      "x": "LAFC",
+      "threads": "lafc",
+      "bluesky": ""
+    },
+    "vissel-kobe": {
+      "x": "visselkobe",
+      "threads": "visselkobe",
+      "bluesky": ""
+    },
+    "urawa-reds": {
+      "x": "REDSOFFICIAL",
+      "threads": "urawaredsofficial",
+      "bluesky": ""
+    },
+    "yokohama-f-marinos": {
+      "x": "prompt_fmarinos",
+      "threads": "yokohamaf.marinos",
+      "bluesky": ""
+    },
+    "kawasaki-frontale": {
+      "x": "frontale_staff",
+      "threads": "kawasaki_frontale",
+      "bluesky": ""
+    }
+  }
+}

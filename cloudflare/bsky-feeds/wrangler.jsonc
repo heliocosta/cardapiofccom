@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cardapiofc-bsky-feeds",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-04",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  // Optional: bind your custom domain once DNS is on Cloudflare:
+  // "routes": [
+  //   { "pattern": "feeds.cardapiofc.com", "custom_domain": true }
+  // ],
+  "vars": {
+    "FEED_HOSTNAME": "cardapiofc-bsky-feeds.helio-costa.workers.dev",
+    "PUBLISHER_DID": "did:plc:6wg755l7qfoe54tgkifm5va2",
+    "CACHE_TTL_SECONDS": "300"
+  }
+}
