@@ -2,12 +2,16 @@
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /*?q=
+Disallow: /_team-fallback/
+Disallow: /*/_team-fallback/
 Disallow: /analytics-fixture/
 Disallow: /styleguide/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /*?q=
+Disallow: /_team-fallback/
+Disallow: /*/_team-fallback/
 Disallow: /analytics-fixture/
 Disallow: /styleguide/
 
@@ -15,12 +19,16 @@ Disallow: /styleguide/
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /*?q=
+Disallow: /_team-fallback/
+Disallow: /*/_team-fallback/
 Disallow: /analytics-fixture/
 Disallow: /styleguide/
 
 User-agent: Claude-User
 Allow: /
 Disallow: /*?q=
+Disallow: /_team-fallback/
+Disallow: /*/_team-fallback/
 Disallow: /analytics-fixture/
 Disallow: /styleguide/
 
@@ -28,12 +36,16 @@ Disallow: /styleguide/
 User-agent: PerplexityBot
 Allow: /
 Disallow: /*?q=
+Disallow: /_team-fallback/
+Disallow: /*/_team-fallback/
 Disallow: /analytics-fixture/
 Disallow: /styleguide/
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /*?q=
+Disallow: /_team-fallback/
+Disallow: /*/_team-fallback/
 Disallow: /analytics-fixture/
 Disallow: /styleguide/
 
@@ -41,6 +53,8 @@ Disallow: /styleguide/
 User-agent: *
 Allow: /
 Disallow: /*?q=
+Disallow: /_team-fallback/
+Disallow: /*/_team-fallback/
 Disallow: /analytics-fixture/
 Disallow: /styleguide/
 

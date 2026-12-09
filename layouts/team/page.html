@@ -16,6 +16,7 @@
   {{- $team := partialCached "cfcdata/team.html" $slug $slug -}}
   {{- $dataset := partialCached "cfcdata/dataset.html" . "dataset" -}}
   {{- $settings := partialCached "cfcdata/settings.html" . "settings" -}}
+  {{- $windowDays := $settings.home.days | default 7 -}}
 
   {{- $teamTitle := .Title -}}
   {{- with $team -}}
@@ -61,7 +62,7 @@
 
       <section class="cfc-section--tight cfc-team-upcoming" aria-labelledby="cfc-team-upcoming-title">
         {{ partial "cfc/section-head.html" (dict "align" "left" "title" (i18n "upcoming_matches") "id" "cfc-team-upcoming-title") }}
-        {{ partial "cfcpage/match-days.html" (dict "matches" $upcomingSlugs "emptyMessage" (i18n "no_upcoming_matches") "headingLevel" 3 "showLeague" true "uid" "next") }}
+        {{ partial "cfcpage/match-days.html" (dict "matches" $upcomingSlugs "emptyMessage" (i18n "no_upcoming_matches_days" (dict "Days" $windowDays) | default (i18n "no_upcoming_matches")) "headingLevel" 3 "showLeague" true "uid" "next") }}
       </section>
 
       {{- $recentStatuses := slice "finished" -}}

@@ -1,0 +1,48 @@
+{{/* layouts/team-fallback.html */}}
+{{/* Per-edition HTML shell rendered by Hugo for the Cloudflare Worker off-season team fallback. */}}
+{{ define "main" }}
+  {{- $settings := partialCached "cfcdata/settings.html" . "settings" -}}
+  {{- $windowDays := $settings.home.days | default 7 -}}
+
+  {{- $homeUrl := "/" | relLangURL -}}
+  {{- $homeLabel := i18n "home" | default (i18n "menu_home") | default "Home" -}}
+  {{- $teamsUrl := "teams/" | relLangURL -}}
+  {{- $teamsLabel := i18n "teams" | default "Teams" -}}
+  {{- $matchesUrl := "matches/" | relLangURL -}}
+  {{- $matchesLabel := i18n "fixtures" | default "Matches" -}}
+  {{- $breadcrumbs := slice (dict "name" $homeLabel "label" $homeLabel "url" $homeUrl) (dict "name" $teamsLabel "label" $teamsLabel "url" $teamsUrl) (dict "name" "__CFC_TEAM_NAME__" "label" "__CFC_TEAM_NAME__") -}}
+
+  <div class="cfc-container py-6">
+    {{ partial "cfc/breadcrumb.html" (dict "items" $breadcrumbs) }}
+
+    <header class="cfc-entity-header">
+      <span class="cfc-entity-header__logo" data-cfc-slot="crest">__CFC_TEAM_CREST__</span>
+      <div>
+        <h1 class="cfc-entity-header__title">__CFC_TEAM_NAME__</h1>
+        <p class="cfc-entity-header__meta" data-cfc-slot="country">__CFC_TEAM_COUNTRY__</p>
+      </div>
+    </header>
+
+    <section class="cfc-section--tight cfc-team-upcoming" aria-labelledby="cfc-team-upcoming-title">
+      {{ partial "cfc/section-head.html" (dict "align" "left" "title" (i18n "upcoming_matches") "id" "cfc-team-upcoming-title") }}
+      {{ partial "cfcpage/match-days.html" (dict
+        "matches" slice
+        "emptyMessage" (i18n "no_upcoming_matches_days" (dict "Days" $windowDays) | default (i18n "no_upcoming_matches"))
+        "emptyAction" (dict "label" $matchesLabel "url" $matchesUrl)
+        "headingLevel" 3
+        "showLeague" true
+        "uid" "next"
+      ) }}
+    </section>
+
+    {{ partial "cfc/app-download.html" (dict
+      "page" .
+      "title" (printf (i18n "app_download_team_title" | default "Follow %s in the CardápioFC App") "__CFC_TEAM_NAME__")
+      "subtitle" (i18n "app_download_team_subtitle" | default "Bookmark your favourite team to receive match notifications, official TV channels, and streaming alerts.")
+    ) }}
+
+    {{ partial "cfc/benefits.html" (dict "page" . "title" (i18n "why_for_title" (dict "Name" "__CFC_TEAM_NAME__"))) }}
+
+    {{ partial "cfcpage/freshness.html" . }}
+  </div>
+{{ end }}

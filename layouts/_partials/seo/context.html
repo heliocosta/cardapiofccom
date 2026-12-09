@@ -9,6 +9,9 @@
 {{ $in := partial "cfc/country-in.html" . }}
 {{ if $p.IsHome }}
   {{ $title = i18n "seo_home_title" | default $ed.title }}
+{{ else if eq $p.Layout "team-fallback" }}
+  {{ $title = i18n "seo_team_title" (dict "Team" "__CFC_TEAM_NAME__" "In" $in) }}
+  {{ $desc = i18n "seo_team_desc" (dict "Team" "__CFC_TEAM_NAME__" "In" $in) }}
 {{ else if and $p.Title (not $p.IsHome) }}
   {{ $title = printf "%s · %s" $p.Title $ed.title }}
 {{ end }}

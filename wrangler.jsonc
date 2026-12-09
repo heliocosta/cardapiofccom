@@ -1,11 +1,37 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cardapiofc",
-  "compatibility_date": "2026-11-01",
-  // Static assets only: no "main" entrypoint, so no Worker runs on the request path (free tier).
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  // Static assets serve all non-team routes and non-team 404s directly (0 Worker invocations).
+  // Only /(edition/)?team/* enters the Worker first so missing off-season team pages
+  // can return HTTP 200 (noindex) with a localized empty-state fallback.
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/team/*",
+      "/en-gb/team/*",
+      "/en-ie/team/*",
+      "/pt-br/team/*",
+      "/pt-pt/team/*",
+      "/es-ar/team/*",
+      "/en-us/team/*",
+      "/zh-cn/team/*",
+      "/ja/team/*"
+    ]
   }
 }

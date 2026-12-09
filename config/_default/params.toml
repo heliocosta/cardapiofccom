@@ -40,22 +40,31 @@ generate_llms_full_txt = true
 include = []
 # Exclude specific paths (prefix wildcards /** and /* only — Hugo module matches literally).
 exclude = [
+  "/_team-fallback/**",
   "/search/**", "/favourites/**", "/my_agenda/**", "/settings/**",
   "/match/**", "/team/**", "/leagues/*", "/channels/*",
+  "/en-gb/_team-fallback/**",
   "/en-gb/search/**", "/en-gb/favourites/**", "/en-gb/my_agenda/**", "/en-gb/settings/**",
   "/en-gb/match/**", "/en-gb/team/**", "/en-gb/leagues/*", "/en-gb/channels/*",
+  "/en-ie/_team-fallback/**",
   "/en-ie/search/**", "/en-ie/favourites/**", "/en-ie/my_agenda/**", "/en-ie/settings/**",
   "/en-ie/match/**", "/en-ie/team/**", "/en-ie/leagues/*", "/en-ie/channels/*",
+  "/pt-br/_team-fallback/**",
   "/pt-br/search/**", "/pt-br/favourites/**", "/pt-br/my_agenda/**", "/pt-br/settings/**",
   "/pt-br/match/**", "/pt-br/team/**", "/pt-br/leagues/*", "/pt-br/channels/*",
+  "/pt-pt/_team-fallback/**",
   "/pt-pt/search/**", "/pt-pt/favourites/**", "/pt-pt/my_agenda/**", "/pt-pt/settings/**",
   "/pt-pt/match/**", "/pt-pt/team/**", "/pt-pt/leagues/*", "/pt-pt/channels/*",
+  "/es-ar/_team-fallback/**",
   "/es-ar/search/**", "/es-ar/favourites/**", "/es-ar/my_agenda/**", "/es-ar/settings/**",
   "/es-ar/match/**", "/es-ar/team/**", "/es-ar/leagues/*", "/es-ar/channels/*",
+  "/en-us/_team-fallback/**",
   "/en-us/search/**", "/en-us/favourites/**", "/en-us/my_agenda/**", "/en-us/settings/**",
   "/en-us/match/**", "/en-us/team/**", "/en-us/leagues/*", "/en-us/channels/*",
+  "/zh-cn/_team-fallback/**",
   "/zh-cn/search/**", "/zh-cn/favourites/**", "/zh-cn/my_agenda/**", "/zh-cn/settings/**",
   "/zh-cn/match/**", "/zh-cn/team/**", "/zh-cn/leagues/*", "/zh-cn/channels/*",
+  "/ja/_team-fallback/**",
   "/ja/search/**", "/ja/favourites/**", "/ja/my_agenda/**", "/ja/settings/**",
   "/ja/match/**", "/ja/team/**", "/ja/leagues/*", "/ja/channels/*"
 ]

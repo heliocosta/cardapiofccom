@@ -37,6 +37,8 @@
     "social:bsky:feeds:dry-run": "node scripts/social/publish-bsky-feeds.mjs --dry-run",
     "social:bsky:feeds": "node scripts/social/publish-bsky-feeds.mjs",
     "test:social": "node --test scripts/test-daily-social.mjs",
+    "teams:sync-catalog": "node scripts/sync-teams-catalog.mjs",
+    "test:worker": "node --test scripts/test-team-fallback-worker.mjs",
     "benchmark": "node scripts/benchmark-data-pages.mjs",
     "preview": "node scripts/themeGenerator.js && hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --watch --forceSyncStatic -e production --minify",
     "dev:example": "concurrently \"node scripts/themeGenerator.js --watch\" \"hugo server -s exampleSite\"",

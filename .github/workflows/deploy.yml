@@ -66,6 +66,20 @@ jobs:
           HUGO_CFC_WEBHOOK_KEY: ${{ secrets.HUGO_CFC_WEBHOOK_KEY }}
         run: pip3 install -r requirements.txt && python3 scripts/generate_og_images.py
 
+      - name: Restore teams catalog cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .tmp/teams-catalog-cache.json
+          key: teams-catalog-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            teams-catalog-${{ github.ref_name }}-
+
+      - name: Sync known-teams fallback catalog
+        env:
+          CFC_WEBHOOK_URL: ${{ vars.CFC_WEBHOOK_URL }}
+          HUGO_CFC_WEBHOOK_KEY: ${{ secrets.HUGO_CFC_WEBHOOK_KEY }}
+        run: node scripts/sync-teams-catalog.mjs --cache=.tmp/teams-catalog-cache.json --cache-out=.tmp/teams-catalog-cache.json --soft-fail
+
       - name: Build
         env:
           # Enable after turning on Image Transformations (remote sources) for the zone.
@@ -117,3 +131,10 @@ jobs:
         with:
           path: .tmp/indexnow-state.json
           key: indexnow-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save teams catalog cache
+        if: hashFiles('.tmp/teams-catalog-cache.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .tmp/teams-catalog-cache.json
+          key: teams-catalog-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
