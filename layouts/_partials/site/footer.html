@@ -12,6 +12,12 @@
         <p class="cfc-footer__tagline">{{ i18n "footer_tagline" | default "Your football menu: kick-off times and official TV & streaming channels, country by country." }}</p>
         <p class="cfc-footer__get-app">{{ i18n "footer_get_app" | default "Get the app" }}</p>
         {{ partial "cfc/store-badges.html" (dict "page" . "size" "sm") }}
+        {{ with (partial "cfc/social-links.html" (dict "page" . "edition" $ed) | strings.TrimSpace) }}
+          <div class="cfc-footer__social-block">
+            <p class="cfc-footer__heading">{{ i18n "footer_follow_us" | default "Follow us" }}</p>
+            {{ . | safeHTML }}
+          </div>
+        {{ end }}
       </div>
 
       <nav class="cfc-footer__col" aria-label="Footer Navigation">

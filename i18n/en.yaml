@@ -206,6 +206,8 @@ section_features_eyebrow: "Native mobile app"
 footer_tagline: "Your football menu: kick-off times and official TV & streaming channels, country by country."
 footer_explore: "Explore"
 footer_get_app: "Get the app"
+footer_follow_us: "Follow us"
+social_bluesky_feed_aria: "Bluesky daily feed"
 back_to_top: "Back to top"
 
 # Match page, FAQ context, directory strips (localized phrasing)

@@ -206,6 +206,8 @@ section_features_eyebrow: "App nativo"
 footer_tagline: "Seu cardápio de futebol: horários e canais oficiais de TV e streaming, país por país."
 footer_explore: "Explorar"
 footer_get_app: "Baixe o app"
+footer_follow_us: "Siga-nos"
+social_bluesky_feed_aria: "Feed diário no Bluesky"
 back_to_top: "Voltar ao topo"
 
 # Página do jogo, FAQ contextual, faixas de navegação (frases localizadas)

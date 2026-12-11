@@ -1,0 +1,59 @@
+{{/* cfc/social-links.html - Renders main social accounts and edition-specific Bluesky feed link */}}
+{{- $page := .page -}}
+{{- $ed := .edition | default (partialCached "edition/current.html" $page site.Language.Lang) -}}
+{{- $main := site.Data.social.main | default slice -}}
+{{- $accounts := site.Data.social.accounts | default dict -}}
+{{- $sharedBsky := ($accounts.sharedAccounts | default dict).bluesky | default dict -}}
+{{- $bskyHandle := strings.TrimSpace (printf "%v" ($sharedBsky.handle | default "")) -}}
+
+{{- $feedUrl := "" -}}
+{{- $feedLabel := "" -}}
+{{- $feedDesc := "" -}}
+{{- if and $ed.country $bskyHandle -}}
+  {{- $countryCfg := index ($accounts.countries | default dict) $ed.country -}}
+  {{- if $countryCfg -}}
+    {{- $bskyPlat := ($countryCfg.platforms | default dict).bluesky | default dict -}}
+    {{- $feedCfg := $countryCfg.blueskyFeed | default dict -}}
+    {{- $rkey := strings.TrimSpace (printf "%v" ($feedCfg.rkey | default "")) -}}
+    {{- $displayName := strings.TrimSpace (printf "%v" ($feedCfg.displayName | default "")) -}}
+    {{- if and $bskyPlat.enabled $rkey $displayName -}}
+      {{- $feedUrl = printf "https://bsky.app/profile/%s/feed/%s" $bskyHandle $rkey -}}
+      {{- $feedLabel = $displayName -}}
+      {{- $feedDesc = strings.TrimSpace (printf "%v" ($feedCfg.description | default "")) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $hasMain := false -}}
+{{- range $main -}}
+  {{- if strings.TrimSpace (printf "%v" (.link | default "")) -}}
+    {{- $hasMain = true -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if or $hasMain $feedUrl -}}
+<ul class="cfc-social-links" role="list">
+  {{- range $main -}}
+    {{- $link := strings.TrimSpace (printf "%v" (.link | default "")) -}}
+    {{- if $link -}}
+      {{- $name := .name | default "Social" -}}
+      {{- $handle := strings.TrimSpace (printf "%v" (.handle | default "")) -}}
+      {{- $icon := .icon | default "globe" -}}
+      <li>
+        <a href="{{ $link | safeURL }}" target="_blank" rel="me noopener noreferrer" class="cfc-social-link" aria-label="{{ $name }}{{ with $handle }} ({{ . }}){{ end }}"{{ with $handle }} title="{{ . }}"{{ end }}>
+          {{ partial "cfc/icon.html" (dict "name" $icon "class" "cfc-social-link__icon") }}
+          <span>{{ $name }}</span>
+        </a>
+      </li>
+    {{- end -}}
+  {{- end -}}
+  {{- if $feedUrl -}}
+    <li>
+      <a href="{{ $feedUrl | safeURL }}" target="_blank" rel="noopener noreferrer" class="cfc-social-link" aria-label="{{ i18n "social_bluesky_feed_aria" | default "Bluesky daily feed" }}: {{ $feedLabel }}"{{ with $feedDesc }} title="{{ . }}"{{ end }}>
+        {{ partial "cfc/icon.html" (dict "name" "bluesky" "class" "cfc-social-link__icon") }}
+        <span>{{ $feedLabel }}</span>
+      </a>
+    </li>
+  {{- end -}}
+</ul>
+{{- end -}}

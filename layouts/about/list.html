@@ -195,6 +195,15 @@
             {{ partial "cfc/icon.html" (dict "name" "search" "class" "cfc-btn__icon") }}
             {{ i18n "about_btn_faq" | default "Visit FAQ" }}
           </a>
+          {{ range (site.Data.social.main | default slice) }}
+            {{ $item := . }}
+            {{ with .link }}
+              <a href="{{ . | safeURL }}" target="_blank" rel="me noopener noreferrer" class="cfc-btn cfc-btn--ghost cfc-btn--sm" aria-label="{{ $item.name }}{{ with $item.handle }} ({{ . }}){{ end }}"{{ with $item.handle }} title="{{ . }}"{{ end }}>
+                {{ partial "cfc/icon.html" (dict "name" ($item.icon | default "globe") "class" "cfc-btn__icon") }}
+                {{ $item.name }}
+              </a>
+            {{ end }}
+          {{ end }}
           <a href="mailto:contato@cardapiofc.com" class="cfc-btn cfc-btn--primary cfc-btn--sm">
             
             {{ i18n "about_btn_contact" | default "Contact Us" }}
