@@ -1,6 +1,6 @@
 ---
 title: "Privacy policy"
-description: "How CardápioFC handles analytics, cookies and your privacy choices."
+description: "Learn how CardápioFC handles website analytics, cookies, data retention, and your privacy consent choices across our global football TV schedule."
 page_type: legal
 menus:
   footer:

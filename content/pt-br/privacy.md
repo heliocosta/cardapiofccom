@@ -1,6 +1,6 @@
 ---
 title: "Política de privacidade"
-description: "Como o CardápioFC trata análises, cookies e as suas escolhas de privacidade."
+description: "Saiba como o CardápioFC trata análises de acesso, cookies, retenção de dados e suas escolhas de privacidade e consentimento no guia de futebol na TV."
 page_type: legal
 menus:
   footer:

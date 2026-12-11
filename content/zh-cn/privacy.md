@@ -1,6 +1,6 @@
 ---
 title: "隐私政策"
-description: "了解 CardápioFC 如何处理分析统计、Cookie 及您的隐私选择。"
+description: "了解 CardápioFC 如何处理网站访问统计分析、Cookie 存储、数据保留期限以及您的隐私同意选择。"
 page_type: legal
 menus:
   footer:

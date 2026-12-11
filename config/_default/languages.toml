@@ -9,7 +9,7 @@ title = "CardápioFC"
 timeZone = "UTC"
 
 [en.params]
-description = "Live football on TV and streaming worldwide. Fixtures, kick-off times and channels."
+description = "Live football on TV and streaming worldwide with CardápioFC. Check today's match schedules, local kick-off times, and 100% official licensed TV channels."
 copyright = "© 2026 CardápioFC. All rights reserved."
 
 [en.params.edition]
@@ -31,7 +31,7 @@ title = "CardápioFC UK"
 timeZone = "Europe/London"
 
 [en-gb.params]
-description = "Live football on TV and streaming in the UK. Match schedules, kick-off times and UK broadcast channels."
+description = "Live football on TV and streaming in the UK with CardápioFC. Find today's fixtures, UK kick-off times, and official UK television and streaming channels."
 copyright = "© 2026 CardápioFC UK. All rights reserved."
 
 [en-gb.params.edition]
@@ -53,7 +53,7 @@ title = "CardápioFC Ireland"
 timeZone = "Europe/Dublin"
 
 [en-ie.params]
-description = "Live football on TV and streaming in Ireland. Match schedules, kick-off times and Irish broadcast channels."
+description = "Live football on TV and streaming in Ireland with CardápioFC. Find today's fixtures, Irish kick-off times, and official Irish TV and streaming channels."
 copyright = "© 2026 CardápioFC Ireland. All rights reserved."
 
 [en-ie.params.edition]
@@ -75,7 +75,7 @@ title = "CardápioFC Brasil"
 timeZone = "America/Sao_Paulo"
 
 [pt-br.params]
-description = "Guia de jogos na TV e programação de futebol ao vivo hoje no Brasil. Horários de Brasília, canais oficiais de TV e streaming."
+description = "Guia de jogos na TV e futebol ao vivo hoje no Brasil no CardápioFC. Confira horários de Brasília, tabelas e canais oficiais de TV aberta, paga e streaming."
 copyright = "© 2026 CardápioFC Brasil. Todos os direitos reservados."
 
 [pt-br.params.edition]
@@ -97,7 +97,7 @@ title = "CardápioFC Portugal"
 timeZone = "Europe/Lisbon"
 
 [pt-pt.params]
-description = "Jogos de futebol em direto na TV e streaming em Portugal. Horários, canais de transmissão e onde ver."
+description = "Jogos de futebol em direto na TV e streaming em Portugal no CardápioFC. Consulte horários de Lisboa, agendas e canais oficiais de transmissão televisiva."
 copyright = "© 2026 CardápioFC Portugal. Todos os direitos reservados."
 
 [pt-pt.params.edition]
@@ -119,7 +119,7 @@ title = "CardápioFC Argentina"
 timeZone = "America/Argentina/Buenos_Aires"
 
 [es-ar.params]
-description = "Partidos de fútbol en vivo por TV y streaming en Argentina. Horarios, canales de transmisión y dónde ver."
+description = "Partidos de fútbol en vivo por TV y streaming en Argentina en CardápioFC. Consultá horarios locales, agenda de hoy y canales oficiales de transmisión."
 copyright = "© 2026 CardápioFC Argentina. Todos los derechos reservados."
 
 [es-ar.params.edition]
@@ -141,7 +141,7 @@ title = "CardápioFC USA"
 timeZone = "America/New_York"
 
 [en-us.params]
-description = "Live football and soccer on TV and streaming in the USA. Match schedules, kick-off times and US broadcast channels."
+description = "Live soccer and football on TV and streaming in the USA with CardápioFC. Find today's match schedule, US Eastern kick-off times, and official broadcasters."
 copyright = "© 2026 CardápioFC USA. All rights reserved."
 
 [en-us.params.edition]
@@ -163,7 +163,7 @@ title = "CardápioFC 中国"
 timeZone = "Asia/Shanghai"
 
 [zh-cn.params]
-description = "中国足球电视与流媒体直播赛程。开球时间及官方转播频道指南。"
+description = "CardápioFC 中国足球电视与流媒体直播赛程指南。实时查看今日全球热门足球赛事、北京时间开球时间，以及中国大陆官方授权电视台与合法流媒体转播频道。"
 copyright = "© 2026 CardápioFC 中国. 保留所有权利。"
 
 [zh-cn.params.edition]
@@ -185,7 +185,7 @@ title = "CardápioFC 日本"
 timeZone = "Asia/Tokyo"
 
 [ja.params]
-description = "日本のサッカーテレビ放送・ネット配信スケジュール。キックオフ時間と公式放送チャンネル一覧。"
+description = "CardápioFC 日本版サッカーテレビ放送・ネット配信スケジュール。国内外の主要リーグや国際大会の試合日程、日本時間のキックオフ時刻、公式放送・配信チャンネルを一覧で確認できます。"
 copyright = "© 2026 CardápioFC 日本. All rights reserved."
 
 [ja.params.edition]

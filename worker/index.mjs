@@ -106,7 +106,7 @@ export function renderCrestHtml(name, shortName, crestUrl) {
   const cleanSrc = typeof crestUrl === "string" && crestUrl.startsWith("https://") ? crestUrl : "";
   const hiddenAttr = cleanSrc ? " hidden" : "";
   const imgTag = cleanSrc
-    ? `<img class="cfc-team-crest__img" src="${escapeHtml(cleanSrc)}" width="40" height="40" loading="eager" decoding="async" alt="" onerror="this.hidden=true;this.previousElementSibling.hidden=false" />`
+    ? `<img class="cfc-team-crest__img" src="${escapeHtml(cleanSrc)}" width="40" height="40" loading="eager" decoding="async" alt="${escapeHtml(name)}" onerror="this.hidden=true;this.previousElementSibling.hidden=false" />`
     : "";
   return `<span class="cfc-team-crest cfc-team-crest--md" aria-hidden="true"><span class="cfc-team-crest__initials"${hiddenAttr}>${initials}</span>${imgTag}</span>`;
 }

@@ -1,6 +1,6 @@
 ---
 title: "Privacy policy"
-description: "How CardápioFC handles analytics, cookies and your privacy choices in the UK (UK GDPR)."
+description: "Learn how CardápioFC handles website analytics, cookies, data retention, and your privacy consent choices in the UK under UK GDPR."
 page_type: legal
 menus:
   footer:

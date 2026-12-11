@@ -19,9 +19,9 @@
       {{ partial "cfc/store-badges.html" (dict "page" . "size" "md") }}
     </div>
     <div class="cfc-showcase__screens" aria-hidden="true">
-      <div class="cfc-phone cfc-phone--s1">{{ partialCached "cfc/app-screen.html" (dict "src" $s1 "alt" "" "width" 200 "sizes" "(min-width: 1024px) 200px, 150px" "class" "cfc-phone__img") $s1 }}</div>
-      <div class="cfc-phone cfc-phone--s2">{{ partialCached "cfc/app-screen.html" (dict "src" $s2 "alt" "" "width" 240 "sizes" "(min-width: 1024px) 240px, 180px" "class" "cfc-phone__img") $s2 }}</div>
-      <div class="cfc-phone cfc-phone--s3">{{ partialCached "cfc/app-screen.html" (dict "src" $s3 "alt" "" "width" 200 "sizes" "(min-width: 1024px) 200px, 150px" "class" "cfc-phone__img") $s3 }}</div>
+      <div class="cfc-phone cfc-phone--s1">{{ partialCached "cfc/app-screen.html" (dict "src" $s1 "alt" (i18n "showcase_screen_stadium" | default "Stadium guide with maps") "width" 200 "sizes" "(min-width: 1024px) 200px, 150px" "class" "cfc-phone__img") $s1 site.Language.Lang }}</div>
+      <div class="cfc-phone cfc-phone--s2">{{ partialCached "cfc/app-screen.html" (dict "src" $s2 "alt" (cond $isPt (i18n "showcase_screen_standings" | default "Live league standings") (i18n "hero_screen_alt" | default "CardápioFC app home screen")) "width" 240 "sizes" "(min-width: 1024px) 240px, 180px" "class" "cfc-phone__img") $s2 site.Language.Lang }}</div>
+      <div class="cfc-phone cfc-phone--s3">{{ partialCached "cfc/app-screen.html" (dict "src" $s3 "alt" (cond $isPt (i18n "showcase_screen_filter" | default "Filter your competitions") (i18n "showcase_screen_stadium" | default "Stadium guide with maps")) "width" 200 "sizes" "(min-width: 1024px) 200px, 150px" "class" "cfc-phone__img") $s3 site.Language.Lang }}</div>
     </div>
   </div>
 </section>

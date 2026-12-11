@@ -1,6 +1,6 @@
 ---
 title: "Política de privacidade"
-description: "Como o CardápioFC trata a análise, os cookies e as suas escolhas de privacidade."
+description: "Saiba como o CardápioFC trata a análise de acessos, os cookies, a conservação de dados e as suas escolhas de privacidade em Portugal (RGPD)."
 page_type: legal
 menus:
   footer:

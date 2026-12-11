@@ -1,6 +1,6 @@
 ---
 title: "プライバシーポリシー"
-description: "CardápioFC におけるアクセス解析、Cookie、およびプライバシー設定の取り扱いについて。"
+description: "CardápioFC におけるアクセス解析、Cookie の利用、データ保持期間、およびプライバシー同意設定の取り扱いについて詳しく確認できます。"
 page_type: legal
 menus:
   footer:

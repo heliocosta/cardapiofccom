@@ -89,8 +89,9 @@
           {{- range .items -}}
             <li>
               <a href="{{ .url }}" class="cfc-broadcaster-chip" data-cfc-channel="{{ .slug }}">
+                {{- $bName := .name -}}
                 {{- with .logo -}}
-                  <img src="{{ partial "cfc/img-src.html" (dict "src" . "width" 32) }}" alt="" width="32" height="32" class="cfc-broadcaster-logo" loading="lazy" decoding="async" onerror="this.hidden=true" />
+                  <img src="{{ partial "cfc/img-src.html" (dict "src" . "width" 32) }}" alt="{{ $bName }}" width="32" height="32" class="cfc-broadcaster-logo" loading="lazy" decoding="async" onerror="this.hidden=true" />
                 {{- end -}}
                 <span>{{ .name }}</span>
                 {{- if gt (.matchCount | default 0) 0 -}}
@@ -107,8 +108,9 @@
             {{- $itemTypeLabel := i18n (printf "channel_type_%s" $itemType) | default $itemType -}}
             <li>
               <a href="{{ .url }}" class="cfc-broadcaster-card" data-cfc-channel="{{ .slug }}">
+                {{- $bName := .name -}}
                 {{- with .logo -}}
-                  <img src="{{ partial "cfc/img-src.html" (dict "src" . "width" 32) }}" alt="" width="32" height="32" class="cfc-broadcaster-logo" loading="lazy" decoding="async" onerror="this.hidden=true" />
+                  <img src="{{ partial "cfc/img-src.html" (dict "src" . "width" 32) }}" alt="{{ $bName }}" width="32" height="32" class="cfc-broadcaster-logo" loading="lazy" decoding="async" onerror="this.hidden=true" />
                 {{- end -}}
                 <span class="cfc-broadcaster-card__body">
                   <span class="cfc-broadcaster-card__title">{{ .name }}</span>

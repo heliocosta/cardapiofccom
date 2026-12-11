@@ -55,7 +55,8 @@
 
       <header class="cfc-entity-header">
         {{- with .logo -}}
-          <span class="cfc-entity-header__logo"><img src="{{ partial "cfc/img-src.html" (dict "src" . "width" 48) }}" class="cfc-broadcaster-logo cfc-broadcaster-logo--lg" alt="" width="48" height="48" decoding="async" onerror="this.hidden=true" /></span>
+          {{- $bName := .name -}}
+          <span class="cfc-entity-header__logo" aria-hidden="true"><img src="{{ partial "cfc/img-src.html" (dict "src" . "width" 48) }}" class="cfc-broadcaster-logo cfc-broadcaster-logo--lg" alt="{{ $bName }}" width="48" height="48" decoding="async" onerror="this.hidden=true" /></span>
         {{- end -}}
         <div>
           <h1 class="cfc-entity-header__title">{{ .name }}</h1>

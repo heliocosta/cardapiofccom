@@ -34,7 +34,7 @@
 
     <div class="cfc-hero__visual">
       <div class="cfc-phone cfc-phone--back">
-        {{ partialCached "cfc/app-screen.html" (dict "src" $backScreen "alt" "" "width" 220 "sizes" "(min-width: 1024px) 220px, 160px" "loading" "lazy" "class" "cfc-phone__img") $backScreen }}
+        {{ partialCached "cfc/app-screen.html" (dict "src" $backScreen "alt" (cond (hasPrefix site.Language.Lang "pt") (i18n "showcase_screen_standings" | default "Live league standings") (i18n "showcase_screen_stadium" | default "Stadium guide with maps")) "width" 220 "sizes" "(min-width: 1024px) 220px, 160px" "loading" "lazy" "class" "cfc-phone__img") $backScreen site.Language.Lang }}
       </div>
       <div class="cfc-phone cfc-phone--main">
         {{ partialCached "cfc/app-screen.html" (dict "src" $mainScreen "alt" (i18n "hero_screen_alt" | default "CardápioFC app home screen") "width" 300 "sizes" "(min-width: 1024px) 300px, 230px" "loading" "eager" "priority" true "class" "cfc-phone__img") $mainScreen site.Language.Lang }}

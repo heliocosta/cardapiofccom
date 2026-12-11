@@ -26,7 +26,7 @@
   </div>
   <div class="cfc-app-download__visual" aria-hidden="true">
     <div class="cfc-phone cfc-phone--cta">
-      {{ partialCached "cfc/app-screen.html" (dict "src" $screen "alt" "" "width" 260 "sizes" "(min-width: 768px) 260px, 200px" "class" "cfc-phone__img") $screen }}
+      {{ partialCached "cfc/app-screen.html" (dict "src" $screen "alt" (i18n "showcase_screen_stats" | default "CardápioFC mobile app") "width" 260 "sizes" "(min-width: 768px) 260px, 200px" "class" "cfc-phone__img") $screen site.Language.Lang }}
     </div>
   </div>
 </section>
